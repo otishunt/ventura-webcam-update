@@ -7,6 +7,8 @@
 #   sbatch --export=ALL,TAG=ctl,EXTRA="--synthetic-control --synthetic-images /work/hdd/bjeg/meme-pose/work/synthetic/main/synthetic_frames.csv" slurm/m2.slurm
 #       ^ control arm: the same accepted frames, unedited. Compare syn against ctl, not only against real.
 #   sbatch --export=ALL,SPLIT=newcond slurm/m2.slurm               # once split.heldout_sessions is set
+#   sbatch --export=ALL,SPLIT=all,TAG=syn_b1b,EXTRA="--synthetic-images .../batch1b/synthetic_frames.csv" slurm/m2.slurm
+#       ^ the deliverable: one model on every person (no metrics; writes final.json + fold0/model.pt)
 #   sbatch --export=ALL,TAG=noflip,EXTRA="--set m2.aug.flip_p=0" slurm/m2.slurm   # flip ablation
 # Runs on whichever of A40 / A100 / H200 starts first (one only: sbatch -p gpuA40x4 ...).
 # A40 = 0.5 SU per hour; one seed of DINOv2 ViT-S under LOPO is roughly 10-20 minutes.
@@ -34,8 +36,8 @@ RUNS=$(python -c "import sys; from memepose.config import load_config; print(loa
 for s in $SEEDS; do
   NAME="m2_${BACKBONE}_${SPLIT}${TAG:+_$TAG}_s${s}"
   # a resubmitted job (after a time-out) skips the seeds that already finished; FORCE=1 redoes them
-  if [ -f "$RUNS/$NAME/metrics.json" ] && [ -z "${FORCE:-}" ]; then
-    echo "== $NAME already has metrics.json, skipping"
+  if { [ -f "$RUNS/$NAME/metrics.json" ] || [ -f "$RUNS/$NAME/final.json" ]; } && [ -z "${FORCE:-}" ]; then
+    echo "== $NAME already finished, skipping"
     continue
   fi
   srun python -m memepose.evaluate --config "$CONFIG" --model m2 --split "$SPLIT" --seed "$s" \

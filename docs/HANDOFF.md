@@ -2,6 +2,9 @@
 
 DATA 4620 final project · Otis, Carson, Minh, Kevin · **Updated 2026-11-15**
 
+> The results here are out of date. Current results, shortcomings and next steps:
+> [RESULTS.md](RESULTS.md) (2026-12-04).
+
 This doc is for teammates picking up the project, and for starting a new chat with Claude
 (paste or attach this file first). The system overview with a diagram is in the
 [README](../README.md); exact commands are in the [RUNBOOK](RUNBOOK.md).

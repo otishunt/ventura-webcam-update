@@ -96,7 +96,7 @@ class TemporalModel:
         strides = [w["free_clip_train_stride"] if is_free[i] else w["train_stride"] for i in range(n)]
         aug = self.m1["aug"] if self.m1["augment"] == "classic" else None
         ds_tr = WindowDataset([feats[i] for i in tr], [labels[i] for i in tr], [strides[i] for i in tr],
-                              self.length, self.std, aug, seed=self.seed)
+                              self.length, self.std, aug, seed=self.seed, no_meme=self.cfg.no_meme_idx)
         ds_va = WindowDataset([feats[i] for i in va], [labels[i] for i in va], [strides[i] for i in va],
                               self.length, self.std, None) if va else None
 

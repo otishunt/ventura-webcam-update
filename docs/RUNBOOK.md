@@ -154,6 +154,12 @@ sbatch slurm/m2.slurm                                          # DINOv2 ViT-S/14
 sbatch --export=ALL,BACKBONE=efficientnet_b0 slurm/m2.slurm    # small CNN, the speed baseline
 sbatch --export=ALL,TAG=syn,EXTRA="--synthetic-images /work/hdd/bjeg/meme-pose/work/synthetic/main/synthetic_frames.csv" slurm/m2.slurm
 sbatch --export=ALL,SPLIT=newcond slurm/m2.slurm               # after split.heldout_sessions is set
+# background swap (no image editing): masks + Places365 backgrounds once, then any arm with bg_p
+sbatch --export=ALL,SYN="/work/hdd/bjeg/meme-pose/work/synthetic/batch1b/synthetic_frames.csv" slurm/bg_prep.slurm
+sbatch --export=ALL,TAG=bg_4p,EXTRA="--set m2.aug.bg_p=0.5" slurm/m2.slurm
+# M1 near-miss negatives (feature space), against the classic-aug control
+sbatch --export=ALL,TAG=aug_4p slurm/m1.slurm
+sbatch --export=ALL,TAG=nm_4p,EXTRA="--set m1.aug.nearmiss_p=0.2" slurm/m1.slurm
 ```
 - **What it is:** a pretrained backbone (`m2.backbone` in `configs/pipeline.yaml`) fine-tuned on
   the 256-px real crops (every 3rd frame), resized to 224. Crops at a pose boundary (label

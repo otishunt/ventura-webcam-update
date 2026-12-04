@@ -10,6 +10,8 @@ paths:
   features: /work/hdd/bjeg/meme-pose/work/features
   crops: /work/hdd/bjeg/meme-pose/work/crops
   synthetic: /work/hdd/bjeg/meme-pose/work/synthetic
+  masks: /work/hdd/bjeg/meme-pose/work/masks
+  backgrounds: /work/hdd/bjeg/meme-pose/work/backgrounds/places_indoor.npy
   runs: /work/hdd/bjeg/meme-pose/runs
 extraction:
   workers: 0

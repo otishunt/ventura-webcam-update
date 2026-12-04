@@ -143,6 +143,12 @@ def test_end_to_end(tmp_path):
     assert "pooled_frame_mirror" in m and (tmp_path / "runs/m1/per_class_f1_mirror.csv").exists()
     s0b = run(cfg, "m0", "lopo", "m0_nomirror", mirror_test=False, limit_folds=1)
     assert not any(k.startswith("mirror_") for k in s0b["fold_mean"])
+    # split=all: the deliverable model, trained on everyone, no metrics
+    sa = run(cfg, "m1", "all", "m1_final")
+    assert sa["people"] == ["person1", "person2"] and sa["n_train_clips"] == len(df)
+    assert (tmp_path / "runs/m1_final/fold0/model.pt").exists()
+    assert (tmp_path / "runs/m1_final/final.json").exists()
+    assert not (tmp_path / "runs/m1_final/metrics.json").exists()  # report.py must not pool it
 
 
 def test_extract_clip_with_stub_landmarkers(tmp_path, monkeypatch):
