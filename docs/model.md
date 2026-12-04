@@ -20,7 +20,7 @@ false triggers per minute on free-behavior clips, and delay until a meme is show
 | **M1 noaug** | 1 s of landmark features | GRU, real data only | `memepose/models/temporal.py` | Mac | `m1_lopo_noaug` |
 | **M1 aug** | 1 s of landmark features | same GRU, plus classic feature-space augmentation | `memepose/models/temporal.py` | Mac | `m1_lopo_aug`, `abl_*_s{0,1,2}` |
 | **M2** | face and upper-body crop, per frame | pretrained image backbone, fine-tuned | `memepose/models/frame.py` | Delta GPU | `m2_<backbone>_<split>_s<seed>` |
-| **M2 syn / ctl** | crops + synthetic edits | M2 with accepted synthetic frames, or the matched control | `memepose/models/frame.py` | Delta GPU | `m2_..._syn_b1_*`, `m2_..._ctl_b1_*` (queued 2026-11-19) |
+| **M2 syn / ctl** | crops + synthetic edits | M2 with accepted synthetic frames, or the matched control | `memepose/models/frame.py` | Delta GPU | `m2_..._syn_b1b_4p_*`, `m2_..._ctl_b1b_4p_*` (results in RESULTS.md) |
 | M3 | landmarks + crops | M1 and M2 combined (stretch goal) | — | — | not built |
 
 ## M0: rules
@@ -60,6 +60,15 @@ They differ only in `m1.augment`:
     below.
 
 `scripts/run_mac.sh` trains both of them, plus M0, on every Mac run.
+
+### M1 near-miss windows (`m1.aug.nearmiss_p`)
+
+Synthetic negatives made in feature space: a training window of a meme is replaced, with
+probability `nearmiss_p`, by a point only 15–40% of the way (`nearmiss_alpha`) from the same
+clip's no_meme frames toward the meme (a slight tilt, a half squint, a hand half raised) and
+labelled no_meme. The aim is fewer false triggers on look-alike motions. Run on Delta with
+`slurm/m1.slurm` (`TAG=nm_4p` against `TAG=aug_4p`). Hand blocks are interpolated as they are,
+so a hand missing in the neutral frames comes out with a fractional `present` flag.
 
 ### M1 augmentation ablation (`abl_<variant>_s<seed>`)
 
@@ -131,6 +140,7 @@ so adding synthetic data changes *what* the model sees, not *how much* training 
 | **syn** | `TAG=syn`, `--synthetic-images .../synthetic/main/synthetic_frames.csv` | does adding accepted synthetic edits help? |
 | **ctl** | `TAG=ctl`, `--synthetic-control --synthetic-images ...` | control arm: the same source frames as `syn`, unedited, so any gain from `syn` can't be explained by simply having more copies of those frames |
 | noflip | `TAG=noflip`, `--set m2.aug.flip_p=0` | does the pixel flip hurt one-sided memes the way M1's flip did? **No** (see results): flip stays on |
+| **bg** | `TAG=bg_4p`, `--set m2.aug.bg_p=0.5` | background swap: the person's pixels are kept, the room behind them is replaced by a random indoor scene (Places365). Label-preserving by construction, no GPU generation. Compare against the same arm without it (`4p`, `syn_b1b_4p`, `ctl_b1b_4p`) |
 | newcond | `SPLIT=newcond` | held-out sessions in new rooms, lighting and outfits (needs `split.heldout_sessions` set) |
 
 A fold never trains on the test person's real frames **or their synthetic variants**: synthetic
@@ -138,31 +148,23 @@ frames follow their source clip.
 
 ## Results so far (LOPO)
 
-| model | run(s) | frame macro-F1 | clip macro-F1 | false triggers/min | notes |
-|---|---|---|---|---|---|
-| M0 rules | `m0_lopo` | 0.350 ± 0.072 | 0.330 ± 0.122 | 12.4 | 3 folds |
-| M0 rules v2 | `m0_lopo_v2` | 0.319 ± 0.061 | 0.330 ± 0.082 | 32.5 | 4 folds |
-| M1 noaug | `m1_lopo_noaug` | 0.708 ± 0.028 | 0.725 ± 0.023 | 1.6 | 1 seed, 3 folds |
-| M1 aug (no flip) | `m1_lopo_aug` | 0.715 ± 0.021 | 0.756 ± 0.027 | 2.2 | 1 seed, 3 folds |
-| M1 aug (no flip), ablation | `abl_no_flip_s*` | 0.739 ± 0.019 | 0.757 ± 0.025 | 3.8 | 3 seeds, sd across seeds |
-| **M2 DINOv2 ViT-S** | `m2_dinov2_s_lopo_s*` | **0.772 ± 0.008** | 0.703 ± 0.024 | 1.1 | 3 seeds, sd across seeds |
-| M2 DINOv2, no flip | `m2_dinov2_s_lopo_noflip_s*` | 0.762 ± 0.010 | 0.656 ± 0.037 | 1.4 | 3 seeds; plain test clips only (ran before the mirrored pass) |
-| M2 EfficientNet-B0 | `m2_efficientnet_b0_lopo_s*` | 0.519 ± 0.019 | 0.114 ± 0.012 | 0.0 | 3 seeds; almost never fires (6% of meme clips detected) |
+**The current results, decisions, shortcomings and next steps are in [RESULTS.md](RESULTS.md)**
+(4 people, 3 seeds, updated 2026-12-04). In brief:
 
-Sources: `runs/comparison.md`, `runs/ablation_summary.md` (Mac) and
-`/work/hdd/bjeg/meme-pose/runs/comparison.md` (Delta). These numbers aren't fully comparable.
-The fold counts differ: folds whose test person has fewer than `split.min_test_clips` clips are
-left out of the mean. Some single-seed rows report sd across folds, others sd across seeds. And
-the smoother was re-tuned on 2026-11-15, so the false trigger rates of older runs used different
-smoother settings.
+| model | run | clip macro-F1 | false triggers/min | mirror clip F1 |
+|---|---|---|---|---|
+| M0 rules | `m0_lopo_v2` | 0.330 ± 0.082 | 32.5 | |
+| M1 aug | `m1_lopo_aug_4p` | **0.804 ± 0.003** | 3.03 | 0.802 |
+| M1 near-miss | `m1_lopo_nm_4p` | 0.770 ± 0.009 | 1.92 | 0.783 |
+| M2 real | `m2_dinov2_s_lopo_4p` | 0.723 ± 0.020 | 0.91 | 0.747 |
+| M2 control (batch1b) | `m2_dinov2_s_lopo_ctl_b1b_4p` | 0.716 ± 0.038 | 1.10 | 0.725 |
+| **M2 synthetic (batch1b)** | `m2_dinov2_s_lopo_syn_b1b_4p` | **0.754 ± 0.032** | 0.97 | **0.774** |
+| M2 synthetic + bg swap | `m2_dinov2_s_lopo_syn_b1b_bg_4p` | 0.739 ± 0.004 | **0.48** | 0.726 |
 
-Takeaways so far:
-- DINOv2 M2 has the best frame F1 and very few false triggers.
-- DINOv2 M2's clip F1 (0.70) is below M1's, because it detects only about 63% of meme clips: it
-  is conservative.
-- EfficientNet-B0 at these settings mostly predicts `no_meme`.
-- Turning M2's pixel flip off makes it worse even on the plain test clips (clip F1 0.656 vs
-  0.703, meme clips detected 0.58 vs 0.63), so `m2.aug.flip_p` stays 0.5. Both M2 arms are being
-  rerun with the mirrored test pass (`TAG=mirror`, `TAG=noflip_mirror`).
-- Synthetic arms: `batch1` (every source frame × 2 klein4b variants, 4,234 edits) is queued,
-  followed by `syn_b1` and `ctl_b1`. Compare them against `m2_dinov2_s_lopo_mirror`.
+Source: the "Pooled over seeds" table in `/work/hdd/bjeg/meme-pose/runs/comparison.md` (Delta).
+- M1 has the best clip F1, but M2 has a third of its false triggers, so the live demo uses
+  M2 `syn_b1b`.
+- batch1b synthetic edits beat their control by about one sd; batch1 and batch2 did not.
+- The pixel flip stays on: without it, mirrored clip F1 drops from 0.71 to 0.49 (3 people).
+- Older results (3 people, Nov 15–22) were measured with a different set of people and folds,
+  so don't compare them with the table above; see RESULTS.md §4.

@@ -19,6 +19,9 @@ the newcond split tests on them):
   newperson  for each person with a held-out session: train on the OTHER people's regular
            sessions, test on that person's held-out sessions (new person AND new conditions)
   loso     leave one session out (for early development with few people; not a final metric)
+  all      the deliverable model: ONE model trained on every labelled clip (held-out sessions
+           included), no test set and no metrics. Writes fold0/model.pt and final.json. Its
+           quality is the LOPO estimate of the same recipe; run that first.
 
 Synthetic clips (optional) need a CSV with clip_id, source_clip_id, source_person_id.
 They inherit the source clip's frame labels (generation keeps geometry and timing), and in
@@ -56,6 +59,8 @@ from .smoothing import Smoother
 def make_folds(df: pd.DataFrame, split: str, heldout: list[str]) -> list[tuple[str, pd.DataFrame, pd.DataFrame]]:
     held = df.session_id.isin(heldout)
     regular = df[~held]
+    if split == "all":
+        return [("all", df, df.iloc[:0])]
     if split == "lopo":
         people = sorted(regular.person_id.unique())
         if len(people) < 2:
@@ -127,6 +132,26 @@ def load_synthetic_images(path: str, cfg: Config, df_all: pd.DataFrame, crops: p
     return syn[["key", "path", "clip_id", "person_id", "y", "synthetic"]].reset_index(drop=True)
 
 
+def load_compositor(cfg: Config, images: pd.DataFrame, log=print):
+    """Background swap for m2.aug.bg_p: person masks from generate/masks.py (keyed by image
+    path), backgrounds from generate/backgrounds.py. Crops without a usable mask (person
+    coverage outside m2.aug.bg_coverage, or never segmented) are simply never composited."""
+    import os
+    from .models.frame import Compositor
+    mdir = cfg.path("masks")
+    idx = pd.read_csv(mdir / "index.csv")
+    lo, hi = cfg["m2"]["aug"].get("bg_coverage", (0.05, 0.97))
+    idx = idx[(idx.coverage >= lo) & (idx.coverage <= hi)]
+    row_of = dict(zip((os.path.normpath(p) for p in idx.path), idx.row.astype(int)))
+    rows = {k: row_of[os.path.normpath(p)] for k, p in zip(images.key, images.path)
+            if os.path.normpath(p) in row_of}
+    masks = np.load(mdir / "masks.npy", mmap_mode="r")
+    bgs = np.load(cfg.path("backgrounds"))
+    log(f"background swap: {len(rows)}/{len(images)} images have a usable person mask, "
+        f"{len(bgs)} backgrounds")
+    return Compositor(masks, rows, bgs)
+
+
 def load_synthetic(path: str, cfg: Config) -> pd.DataFrame:
     syn = pd.read_csv(path, dtype={"clip_id": str, "source_clip_id": str, "source_person_id": str})
     need = {"clip_id", "source_clip_id", "source_person_id"}
@@ -183,7 +208,7 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
         syn = syn.loc[keep]
         log(f"{len(syn)} synthetic clips available")
 
-    crops = syn_img = store = None
+    crops = syn_img = store = comp = None
     if model == "m2":
         if synthetic:
             raise SystemExit("M2 uses --synthetic-images (edited crops), not landmark clips")
@@ -197,6 +222,8 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
         allimg = pd.concat([crops, syn_img], ignore_index=True) if syn_img is not None else crops
         log(f"{len(crops)} real crops ({int((crops.y >= 0).sum())} labelled) from {crops.clip_id.nunique()} clips")
         store = CropStore(dict(zip(allimg.key, allimg.path)), cfg["m2"].get("store_size", 256), log=log)
+        if cfg["m2"]["aug"].get("bg_p", 0) > 0:
+            comp = load_compositor(cfg, allimg, log)
 
     folds = make_folds(df, split, cfg["split"]["heldout_sessions"])
     if limit_folds:
@@ -245,10 +272,12 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
                 log(f"  + {len(ok)} synthetic images from {sorted(set(ok.person_id))}")
                 tr = pd.concat([tr, ok], ignore_index=True)
             m = FrameModel(cfg, seed=seed + k).fit(store, list(tr.key), tr.y.to_numpy(), list(tr.clip_id),
-                                                   list(tr.synthetic), log=log)
+                                                   list(tr.synthetic), log=log, compositor=comp)
             m.save(fdir / "model.pt")
         else:
             raise ValueError(model)
+        if split == "all":
+            continue  # nobody left to test on
 
         def predict_test(mirror: bool) -> dict:
             if model == "m2":
@@ -282,6 +311,7 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
             # but the recordings show each meme one way, so the plain metrics can't see this.
             pm = predict_test(mirror=True)
             mirror_preds_all.update(pm)
+            np.savez_compressed(fdir / "preds_mirror.npz", **pm)  # tune_smoother --mirror
             ypm = np.concatenate([pm[c].argmax(1) for c in test.clip_id])
             mirror_pred.append(ypm)
             clm = clip_level(pm, test, frame_labels, tms, smoother, classes, onsets)
@@ -290,6 +320,18 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
                         if not isinstance(v, (pd.DataFrame, list, np.ndarray))})
         fold_rows.append(row)
         log("  " + " ".join(f"{k2}={v:.3f}" if isinstance(v, float) else f"{k2}={v}" for k2, v in row.items()))
+
+    if split == "all":
+        summary = {"name": name, "model": model, "split": "all", "seed": seed,
+                   "seconds": round(time.time() - t_start, 1), "n_train_clips": len(df),
+                   "people": sorted(df.person_id.unique()),
+                   "n_synthetic_images": 0 if syn_img is None else len(syn_img),
+                   "synthetic_control": synthetic_control,
+                   "model_file": str(out / "fold0" / ("rules.json" if model == "m0" else "model.pt"))}
+        (out / "final.json").write_text(json.dumps(summary, indent=1, default=float))
+        log(f"\nfinal model on all {len(df)} clips ({len(summary['people'])} people): {summary['model_file']}")
+        log_f.close()
+        return summary
 
     # ---- aggregate
     yt, yp = np.concatenate(all_true), np.concatenate(all_pred)
@@ -382,7 +424,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
     ap.add_argument("--model", choices=["m0", "m1", "m2"], required=True)
-    ap.add_argument("--split", choices=["lopo", "newcond", "newperson", "loso"], default="lopo")
+    ap.add_argument("--split", choices=["lopo", "newcond", "newperson", "loso", "all"], default="lopo")
     ap.add_argument("--name")
     ap.add_argument("--synthetic")
     ap.add_argument("--synthetic-landmarks")

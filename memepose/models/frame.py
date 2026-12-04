@@ -80,13 +80,60 @@ def to_input(batch: np.ndarray, device, out: int) -> torch.Tensor:
     return _normalize(x)
 
 
-def augment(batch: np.ndarray, device, out: int, aug: dict, gen: torch.Generator) -> torch.Tensor:
-    """Random scale/shift crop + flip + color jitter, on the GPU."""
+class Compositor:
+    """Background swap behind the person (m2.aug.bg_p): the person's pixels are kept exactly,
+    so pose and expression, and with them the label, are preserved by construction. Only
+    the room changes, to a random indoor scene (generate/backgrounds.py), sometimes defocused
+    and darker or brighter, the way a webcam background looks.
+
+    masks: uint8 (N, R, R) person probability x 255 (generate/masks.py); rows: crop key -> row
+    in masks, for the crops whose mask is usable; backgrounds: uint8 (M, S, S, 3)."""
+
+    def __init__(self, masks: np.ndarray, rows: dict[str, int], backgrounds: np.ndarray):
+        self.masks, self.rows, self.bgs = masks, rows, backgrounds
+
+    def rows_for(self, keys) -> np.ndarray:
+        return np.array([self.rows.get(k, -1) for k in keys], np.int64)
+
+    def apply(self, x: torch.Tensor, rows: np.ndarray, gen: torch.Generator, aug: dict) -> torch.Tensor:
+        n, S, dev = len(rows), x.shape[-1], x.device
+        order = np.argsort(rows)  # sorted reads from a memory-mapped mask file
+        m = np.empty((n,) + self.masks.shape[1:], np.uint8)
+        m[order] = self.masks[rows[order]]
+        m = torch.from_numpy(m).to(dev).float().div(255).unsqueeze(1)
+        m = F.interpolate(m, size=(S, S), mode="bilinear", align_corners=False)
+        bi = torch.randint(len(self.bgs), (n,), generator=gen).numpy()
+        bg = torch.from_numpy(self.bgs[bi]).to(dev).permute(0, 3, 1, 2).float() / 255
+        if bg.shape[-1] != S:
+            bg = F.interpolate(bg, size=(S, S), mode="bilinear", align_corners=False)
+        r = torch.rand(n, 3, generator=gen).to(dev)
+        bg = torch.where((r[:, 0] < 0.5).view(n, 1, 1, 1), bg.flip(-1), bg)
+        blur = F.interpolate(F.interpolate(bg, size=(S // 6, S // 6), mode="area"), size=(S, S),
+                             mode="bilinear", align_corners=False)          # out-of-focus room
+        bg = torch.where((r[:, 1] < aug.get("bg_blur_p", 0.5)).view(n, 1, 1, 1), blur, bg)
+        lo, hi = aug.get("bg_brightness", (0.6, 1.15))
+        bg = bg * (lo + (hi - lo) * r[:, 2]).view(n, 1, 1, 1)
+        # the crops' out-of-frame bands are black; keep them black, as at test time
+        pad = x.amax(1, keepdim=True) < 0.03
+        m = torch.where(pad, torch.ones_like(m), m)
+        return (m * x + (1 - m) * bg).clamp(0, 1)
+
+
+def augment(batch: np.ndarray, device, out: int, aug: dict, gen: torch.Generator,
+            comp: Compositor | None = None, keys=None) -> torch.Tensor:
+    """Random scale/shift crop + flip + color jitter (+ background swap), on the GPU."""
     x = torch.from_numpy(batch).to(device).permute(0, 3, 1, 2).float() / 255
     B = x.shape[0]
 
     def U(lo, hi):
         return torch.rand(B, generator=gen, device="cpu").to(device) * (hi - lo) + lo
+
+    bp = aug.get("bg_p", 0.0)
+    if comp is not None and bp > 0:  # before the zoom/shift/flip, so they move person and room together
+        rows = comp.rows_for(keys)
+        sel = np.flatnonzero((rows >= 0) & (torch.rand(B, generator=gen).numpy() < bp))
+        if len(sel):
+            x[sel] = comp.apply(x[sel], rows[sel], gen, aug)
 
     s = U(*aug.get("scale", (0.8, 1.0)))
     sh = aug.get("shift", 0.08)
@@ -179,9 +226,11 @@ class FrameModel:
         return torch.autocast("cpu", enabled=False)
 
     def fit(self, store: CropStore, keys: list[str], y: np.ndarray, groups: list[str],
-            is_synthetic: list[bool] | None = None, log=print) -> "FrameModel":
+            is_synthetic: list[bool] | None = None, log=print,
+            compositor: Compositor | None = None) -> "FrameModel":
         """keys: crop keys in `store`; y: class index per key; groups: source clip per key
-        (the validation split holds out whole clips, and only their REAL crops are scored)."""
+        (the validation split holds out whole clips, and only their REAL crops are scored).
+        compositor: background swap for m2.aug.bg_p (training only)."""
         m2 = self.m2
         y = np.asarray(y)
         is_syn = np.asarray(is_synthetic if is_synthetic is not None else [False] * len(keys))
@@ -194,6 +243,9 @@ class FrameModel:
         va = np.flatnonzero(g & ~is_syn)
         log(f"  M2 {m2['backbone']}: {len(tr)} training crops ({int(is_syn[tr].sum())} synthetic), "
             f"{len(va)} validation crops from {n_val} held-back clips")
+        if compositor is not None and m2["aug"].get("bg_p", 0) > 0:
+            n_m = int((compositor.rows_for(np.asarray(keys)[tr]) >= 0).sum())
+            log(f"  background swap p={m2['aug']['bg_p']}: {n_m}/{len(tr)} training crops have a usable mask")
 
         freq = np.bincount(y[tr], minlength=len(self.classes)).astype(float)
         w = np.where(freq > 0, (freq.sum() / np.maximum(freq, 1)) ** m2["class_weight_power"], 0)
@@ -235,7 +287,8 @@ class FrameModel:
                 idx = perm[b * bs:(b + 1) * bs]
                 if len(idx) < 2:
                     continue
-                x = augment(store.get(list(keys_arr[idx])), self.device, self.size, m2["aug"], gen)
+                kb = list(keys_arr[idx])
+                x = augment(store.get(kb), self.device, self.size, m2["aug"], gen, compositor, kb)
                 yb = torch.from_numpy(y[idx]).to(self.device)
                 with self._autocast():
                     loss = loss_fn(net(x).float(), yb)

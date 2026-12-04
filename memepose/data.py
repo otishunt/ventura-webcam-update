@@ -77,8 +77,12 @@ class WindowDataset:
 
     def __init__(self, feats: list[np.ndarray], labels: list[np.ndarray], strides: list[int],
                  length: int, standardizer: Standardizer, augment: dict | None = None,
-                 seed: int = 0):
+                 seed: int = 0, no_meme: int | None = None):
         self.feats, self.labels, self.length = feats, labels, length
+        self.no_meme = no_meme
+        # near-miss source: each clip's own no_meme frames (the person at rest, same framing)
+        self.neutral = [np.flatnonzero(lab == no_meme) if no_meme is not None else np.zeros(0, int)
+                        for lab in labels]
         self.std = standardizer
         self.aug = augment
         self.rng = np.random.default_rng(seed)
@@ -101,6 +105,17 @@ class WindowDataset:
         a = self.aug
         speed = self.rng.uniform(*a["time_scale"]) if a else 1.0
         x = self.feats[c][window_indices(end, self.length, speed)]
+        y = int(self.labels[c][end])
+        if (a and a.get("nearmiss_p", 0) > 0 and y >= 0 and y != self.no_meme
+                and len(self.neutral[c]) and self.rng.random() < a["nearmiss_p"]):
+            # Near miss: only part of the way from this person's neutral pose toward the meme
+            # (a slight tilt, a half squint, a hand half raised). It is not the meme, so it is
+            # labelled no_meme: teaches the model not to fire on look-alike motions.
+            e0 = self.neutral[c][self.rng.integers(len(self.neutral[c]))]
+            x0 = self.feats[c][window_indices(e0, self.length, speed)]
+            alpha = self.rng.uniform(*a.get("nearmiss_alpha", (0.15, 0.4)))
+            x = x0 + alpha * (x - x0)
+            y = self.no_meme
         if a:
             if self.rng.random() < a["flip_p"]:
                 x = flip_features(x)
@@ -111,4 +126,4 @@ class WindowDataset:
         x = self.std(x)
         if a and a["noise_std"] > 0:
             x = x + self.rng.normal(0, a["noise_std"], x.shape).astype(np.float32)
-        return x.astype(np.float32), int(self.labels[c][end])
+        return x.astype(np.float32), y

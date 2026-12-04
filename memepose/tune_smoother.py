@@ -49,7 +49,8 @@ def pick(df: pd.DataFrame, max_ft: float) -> pd.Series:
     return df.sort_values(["false_triggers_per_min_free", "clip_macro_f1"], ascending=[True, False]).iloc[0]
 
 
-def tune_run(cfg, run: str, max_ft: float) -> pd.DataFrame:
+def tune_run(cfg, run: str, max_ft: float, mirror: bool = False) -> pd.DataFrame:
+    """mirror: score the mirrored test clips (fold*/preds_mirror.npz) instead of the plain ones."""
     rdir = cfg.path("runs") / run
     classes, nm = cfg.class_names, cfg.no_meme_idx
     folds = pd.read_csv(rdir / "folds.csv")
@@ -60,7 +61,7 @@ def tune_run(cfg, run: str, max_ft: float) -> pd.DataFrame:
     onsets = dict(zip(lab_tab.clip_id, lab_tab.onset_ms.astype(float)))
     per_fold = {}
     for k, f in enumerate(folds.fold):
-        with np.load(rdir / f"fold{k}" / "preds.npz") as z:
+        with np.load(rdir / f"fold{k}" / ("preds_mirror.npz" if mirror else "preds.npz")) as z:
             preds = {c: z[c] for c in z.files}
         ids = [c for c in clip_res[clip_res.fold == f].clip_id if c in preds and c in man.index]
         tms = {}
@@ -105,16 +106,17 @@ def tune_run(cfg, run: str, max_ft: float) -> pd.DataFrame:
     chosen = pd.DataFrame(chosen)
     allpooled = grid.groupby(keys).apply(pooled, include_groups=False).reset_index()
 
-    out = rdir / "smoother"
+    out = rdir / ("smoother_mirror" if mirror else "smoother")
     out.mkdir(exist_ok=True)
     allpooled.round(4).to_csv(out / "grid.csv", index=False)
     chosen.round(4).to_csv(out / "chosen.csv", index=False)
     base = json.loads((rdir / "metrics.json").read_text())["fold_mean"]
     m = chosen[chosen.in_mean]
-    summary = {"run": run, "max_ft_per_min": max_ft,
-               "before_clip_macro_f1": base.get("clip_macro_f1"),
-               "before_false_triggers_per_min": base.get("false_triggers_per_min_free"),
-               "before_latency_ms": base.get("latency_ms_median"),
+    pre = "mirror_" if mirror else ""
+    summary = {"run": run, "mirror": mirror, "max_ft_per_min": max_ft,
+               "before_clip_macro_f1": base.get(pre + "clip_macro_f1"),
+               "before_false_triggers_per_min": base.get(pre + "false_triggers_per_min_free"),
+               "before_latency_ms": base.get(pre + "latency_ms_median"),
                "after_clip_macro_f1": m.clip_macro_f1.mean(),
                "after_false_triggers_per_min": m.false_triggers_per_min_free.mean(),
                "after_latency_ms": m.latency_ms_median.mean(),
@@ -151,15 +153,17 @@ def main(argv=None):
     ap.add_argument("--config")
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--max-ft", type=float, default=1.0, help="target false triggers per minute")
+    ap.add_argument("--mirror", action="store_true",
+                    help="tune on the mirrored test clips (needs fold*/preds_mirror.npz)")
     ap.add_argument("--set", nargs="*", action="extend")
     a = ap.parse_args(argv)
     cfg = load_config(a.config, parse_overrides(a.set))
     rows = []
     for r in a.runs:
         print(f"== tuning smoother for {r}")
-        rows.append(tune_run(cfg, r, a.max_ft))
+        rows.append(tune_run(cfg, r, a.max_ft, a.mirror))
     t = pd.concat(rows, ignore_index=True)
-    t.round(3).to_csv(cfg.path("runs") / "smoother_summary.csv", index=False)
+    t.round(3).to_csv(cfg.path("runs") / ("smoother_summary_mirror.csv" if a.mirror else "smoother_summary.csv"), index=False)
     print(t.round(3).to_string(index=False))
 
 

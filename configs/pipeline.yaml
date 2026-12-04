@@ -11,6 +11,8 @@ paths:
   features: work/features                  # cached per-frame feature arrays
   crops: work/crops                        # frames.csv + real/ and gen_src/ crops (generate.frames)
   synthetic: work/synthetic                # generated frames, one subfolder per run name
+  masks: work/masks                        # person masks for M2 background swap (generate.masks)
+  backgrounds: work/backgrounds/places_indoor.npy  # background pool (generate.backgrounds)
   runs: runs                               # experiment outputs
 
 classes:                                   # recorder protocol 2026.4; no_meme must stay last
@@ -88,6 +90,8 @@ m1:
     noise_std: 0.03         # in standardized feature units
     time_scale: [0.8, 1.25] # speed jitter (stand-in for frame-rate jitter)
     feature_dropout_p: 0.1  # randomly zero a whole hand / face block
+    nearmiss_p: 0.0         # meme window -> partial version of the pose, labelled no_meme
+    nearmiss_alpha: [0.15, 0.4]  # how far from the clip's own neutral frames toward the meme
 
 m2:                         # frame model on crops (memepose/models/frame.py); train on Delta
   backbone: dinov2_s        # dinov2_s (ViT-S/14) | efficientnet_b0 (CNN speed baseline) | tiny (tests)
@@ -111,6 +115,10 @@ m2:                         # frame model on crops (memepose/models/frame.py); t
     shift: 0.08
     color: 0.3              # brightness / contrast / saturation jitter
     gray_p: 0.05
+    bg_p: 0.0               # background swap behind the person (needs paths.masks/backgrounds)
+    bg_coverage: [0.05, 0.97]  # only crops whose person mask covers this fraction are swapped
+    bg_blur_p: 0.5          # defocus the new background
+    bg_brightness: [0.6, 1.15]
 
 split:
   # Sessions reserved for the new-conditions test (L7 #2). Never used for training.
