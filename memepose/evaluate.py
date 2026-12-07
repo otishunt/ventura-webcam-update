@@ -160,11 +160,24 @@ def load_synthetic(path: str, cfg: Config) -> pd.DataFrame:
     return syn
 
 
+def subsample_clips(train: pd.DataFrame, frac: float, seed: int) -> pd.DataFrame:
+    """Keep a fraction of the training clips: whole clips, drawn within every (person, label,
+    clip type) group so the mix of people and memes is unchanged; at least one clip per group."""
+    if frac >= 1.0:
+        return train
+    keys = ["person_id", "label", "clip_type"]
+    parts = []
+    for i, (_, g) in enumerate(train.groupby(keys, sort=True)):
+        n = max(1, int(round(frac * len(g))))
+        parts.append(g.sample(n=n, random_state=seed * 1000 + i))
+    return pd.concat(parts).loc[lambda d: d.index.sort_values()]
+
+
 def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = None,
         synthetic_landmarks: str | None = None, synthetic_ratio: float | None = None,
         seed: int = 0, limit_folds: int | None = None, synthetic_images: str | None = None,
         synthetic_backend: str | None = None, synthetic_control: bool = False,
-        mirror_test: bool = True) -> dict:
+        mirror_test: bool = True, real_fraction: float = 1.0) -> dict:
     out = cfg.path("runs") / name
     out.mkdir(parents=True, exist_ok=True)
     log_f = open(out / "log.txt", "w")
@@ -235,6 +248,9 @@ def run(cfg: Config, model: str, split: str, name: str, synthetic: str | None = 
     for k, (fname, train, test) in enumerate(folds):
         log(f"\n=== fold {k + 1}/{len(folds)} {fname}: train {len(train)} clips "
             f"({train.person_id.nunique()} people), test {len(test)} clips")
+        if real_fraction < 1.0:  # data-amount ablation; synthetic edits follow (only of kept clips)
+            train = subsample_clips(train, real_fraction, seed + k)
+            log(f"  real fraction {real_fraction}: keeping {len(train)} training clips")
         train_ids = list(train.clip_id)
         is_free = list(train.clip_type == "free")
         train_clips = set(train.clip_id)
@@ -434,6 +450,9 @@ def main(argv=None):
     ap.add_argument("--synthetic-control", action="store_true",
                     help="M2 control arm: use each accepted edit's unedited source crop instead of the edit")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--real-fraction", type=float, default=1.0,
+                    help="ablation: train on this fraction of the real training clips (whole clips, "
+                         "stratified by person, label and clip type); test sets are unchanged")
     ap.add_argument("--no-mirror-test", action="store_true",
                     help="skip the second scoring pass on left-right mirrored test clips")
     ap.add_argument("--limit-folds", type=int)
@@ -443,7 +462,7 @@ def main(argv=None):
     name = a.name or f"{a.model}_{a.split}_{time.strftime('%Y%m%d-%H%M%S')}"
     run(cfg, a.model, a.split, name, a.synthetic, a.synthetic_landmarks, a.synthetic_ratio,
         a.seed, a.limit_folds, a.synthetic_images, a.synthetic_backend, a.synthetic_control,
-        mirror_test=not a.no_mirror_test)
+        mirror_test=not a.no_mirror_test, real_fraction=a.real_fraction)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ the same prompts (keep the repository private); they are not published anywhere 
 | arms_raised.jpg | Breaking free / broken chains (stock photo) | |
 | chill_guy.jpg | Chill Guy (retired in protocol 2026.4) | |
 | point_at_self.jpg | "Who, me?" pointing at self (stock photo) | |
-| sleepy_squint.jpg | Lightskin stare dog | |
+| sleepy_squint.jpg | Squint dog | |
 | pinch_grin.jpg | Reddit mod cartoon | |
 | timeout.jpg | Shaq timeout "T" hands | |
 | hands_on_head.jpg | Shocked, hands on head | |

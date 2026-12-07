@@ -328,6 +328,10 @@ def main(argv=None):
         raise SystemExit("cannot open the camera (macOS: allow camera access for this terminal "
                          "in System Settings > Privacy & Security > Camera)" if not a.video else
                          f"cannot open {a.video}")
+    if a.log and Path(a.log).exists():  # never overwrite an earlier run: add the time instead
+        lp = Path(a.log)
+        a.log = str(lp.with_name(f"{lp.stem}-{time.strftime('%H%M%S')}{lp.suffix}"))
+        print(f"{lp} exists, logging to {a.log}", flush=True)
     log_f = open(a.log, "w") if a.log else None
     if log_f:
         log_f.write("frame,t_ms," + ",".join(classes) + ",shown\n")
