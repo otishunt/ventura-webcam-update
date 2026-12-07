@@ -194,22 +194,31 @@ recordings whatever frame rate the laptop reaches. The model is M2 trained on al
 triggers per minute, and false triggers are what ruin a live demo.
 
 ```bash
-conda activate memepose
-# the final model's three seeds, copied from Delta into runs/final/ (git-ignored)
-python -m memepose.demo --model runs/final/m2_dinov2_s_all_syn_b1b_s{0,1,2}
+bash scripts/demo.sh                # M2 ViT + background swap, threshold 0.7, fullscreen: for the talk
+bash scripts/demo.sh vit            # M2 ViT (syn_b1b), threshold 0.8
+bash scripts/demo.sh gru --debug    # M1 landmark GRU, windowed with the debug overlay
+bash scripts/demo.sh gru-nm         # M1 GRU + near-miss windows (fewer false triggers)
 ```
 
-- **Keys:** `d` debug overlay (fps, top classes, crop box), `m` mirror the preview, `q`/Esc quit.
+Each choice runs the 3-seed final model trained on all four people (`runs/final/`, git-ignored)
+and works offline. The GRU sees the same ~1 s landmark windows as in training: landmarks are
+buffered on the 30 Hz clock, and a test checks that its live windows match the offline ones.
+
+- **Keys:** `d` debug overlay (fps, top classes, crop box), `m` mirror the preview,
+  `f` fullscreen, `q`/Esc quit.
 - **Options:**
   - `--tta-flip`: also score the mirrored crop
   - `--camera N`: pick a camera
   - `--video f.mp4 --log probs.csv --no-window`: run offline on a file
 - **Speed on the Mac (MPS):** MediaPipe about 12 ms, DINOv2-S about 11 ms per model. The
   three-seed ensemble takes 34 ms, about 20 fps end to end; a single seed reaches about 40 fps.
+  The GRU adds about 2.5 ms (features 0.2 ms, network 2.2 ms), so M1 keeps up with the camera.
 - **Nothing is recorded or saved,** except the optional probability log.
-- **Status (2026-12-04):** built and unit-tested, and the trained models load and run on the
-  Mac. Not yet tried live on a person. A background-swap version may replace this model,
-  with the smoother threshold lowered to 0.7 (see [RESULTS.md](docs/RESULTS.md) §6).
+- **Layout:** camera on the left; a panel on the right shows the meme when it fires, and while a
+  pose is building, which meme and a bar for how close it is (`--layout replace` for the old view).
+- **Status (2026-12-07):** tried live. The default is the background-swap ViT at threshold 0.7;
+  it worked well and holds up on mirrored clips ([RESULTS.md](docs/RESULTS.md) §6). Live it runs
+  at about 10 fps with the 3-seed ensemble, the GRU at about 15 fps.
 
 ## Where things run
 

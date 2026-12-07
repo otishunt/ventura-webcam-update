@@ -164,6 +164,22 @@ triggers *and* fewer detected clips at once.
   and `tune_smoother --mirror` tunes on them, so future runs can be tuned on mirrored clips
   directly.
 
+- **Mirrored check, result (2026-12-07, CPU job 25075180, reruns 24988690/1):** mean ± sd of 3 seeds,
+  LOPO 4p, smoother x/14 frames.
+
+  | arm | threshold | clip F1 | mirror clip F1 | false triggers/min | mirror FT/min |
+  |---|---|---|---|---|---|
+  | syn_b1b | 0.8 | 0.728 ± .054 | 0.750 ± .047 | 0.89 | 0.78 |
+  | syn_b1b | 0.7 | 0.772 ± .027 | 0.791 ± .023 | 1.26 | 1.28 |
+  | syn_b1b + bg | 0.8 | 0.726 ± .042 | 0.739 ± .049 | 0.91 | 0.86 |
+  | syn_b1b + bg | 0.7 | 0.769 ± .027 | 0.777 ± .046 | 1.24 | 1.44 |
+
+  - The mirror drop seen in the earlier runs did not reproduce: in these reruns, mirrored clip F1 is
+    at or above plain for both arms, and the two arms are within one sd of each other everywhere.
+  - Threshold 0.7 raises clip F1 by about 0.04 for both, at about +0.35 false triggers/min.
+  - **Decision:** the demo uses syn_b1b + bg at 0.7/0.5. It is no worse offline, and it was the best
+    of the three models tried live on 2026-12-07 (`scripts/demo.sh`, default `vit-bg`).
+
 ## 7. Deliverables
 
 - **Final model:** job 24876619 trained M2 with the syn_b1b recipe on all 4 people (655
