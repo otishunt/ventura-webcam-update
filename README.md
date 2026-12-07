@@ -25,7 +25,7 @@ The model chooses among 11 memes plus `no_meme`, frame by frame, from a webcam s
 |---|---|---|
 | `arms_raised` | Breaking free (both fists high overhead) | arms |
 | `point_at_self` | "Who, me?" | hand + face |
-| `sleepy_squint` | Lightskin stare dog (half-closed eyes) | face |
+| `sleepy_squint` | Squint dog (half-closed eyes) | face |
 | `pinch_grin` | Reddit mod (pinched fingers, sly grin) | hand + face |
 | `timeout` | Shaq "T" hands | hands |
 | `hands_on_head` | Shocked, hands on head | hands + face |

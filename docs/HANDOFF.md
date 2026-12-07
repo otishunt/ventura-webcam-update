@@ -108,7 +108,7 @@ All:   leave-one-person-out evaluation -> live webcam demo on the Mac
 |---|---|---|
 | arms_raised | Breaking free (both fists high overhead) | arms |
 | point_at_self | "Who, me?" | hand + face |
-| sleepy_squint | Lightskin stare dog (half-closed eyes) | face |
+| sleepy_squint | Squint dog (half-closed eyes) | face |
 | pinch_grin | Reddit mod (pinched fingers, sly grin) | hand + face |
 | timeout | Shaq "T" hands at chest height | hands |
 | hands_on_head | Shocked, hands on head | hands + face |

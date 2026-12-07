@@ -55,7 +55,7 @@ memes:
     active: true
 
   - id: sleepy_squint
-    name: "Lightskin stare dog"
+    name: "Squint dog"
     short: "Half-closed eyes, content"
     instruction: "Let your eyelids droop halfway, lift your chin a little, and keep your mouth closed and relaxed, like you're blissfully content."
     image: sleepy_squint.jpg
