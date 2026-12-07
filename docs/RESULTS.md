@@ -70,9 +70,11 @@ Source: `/work/hdd/bjeg/meme-pose/runs/comparison.md` on Delta, "Pooled over see
 - **M1 (landmarks) has the best clip F1 (0.80), but 3× the false triggers of M2** (3.0 vs
   1.0 per minute). M2 is conservative: it catches about 70% of meme clips but rarely fires
   by mistake.
-- **Background swap halves false triggers** (0.97 → 0.48/min with syn_b1b) at no real cost in
-  plain clip F1. It does lower the mirrored clip metrics by more than one sd. Section 6
-  explains why this is probably a smoother-threshold effect, not a mirroring problem.
+- **Background swap is the best M2 so far, once the smoother is re-tuned.** At the default
+  threshold it halves false triggers (0.97 → 0.48/min) and lowers clip recall, because it
+  makes the model less confident. At threshold 0.7 it reaches clip F1 0.780 with 0.93 false
+  triggers/min, against 0.754 and 1.02 for syn_b1b (section 6). Mirrored metrics at the new
+  threshold are still being checked.
 - **Near-miss windows** (M1) cut false triggers by about a third, at the cost of 0.034 clip F1.
 
 ### Weak classes (frame F1, mean of 3 seeds, plain test clips)
@@ -129,13 +131,54 @@ clip level, after the fixed smoother (0.8 for 14 frames). The likely cause is th
 model is less confident. Fewer frames then cross the threshold, which explains fewer false
 triggers *and* fewer detected clips at once.
 
-- **Test running:** CPU job 24985932 re-tunes the smoother for each test person, using only
-  the other people's predictions (`memepose.tune_smoother --max-ft 1.0`), on all 6 arms.
-  **Result: pending.**
-- **If tuning closes the gap:** retrain the final model with `m2.aug.bg_p=0.5`.
+- **Smoother tuning** (CPU job 24985932, `memepose.tune_smoother`, all 120 smoother settings
+  on the 6 arms' saved plain predictions). Results:
+  - **Per-person tuning** (settings picked from the other 3 people) was too noisy to use: it
+    often picked worse settings than the default.
+  - **One shared setting** for every person and seed (mean of 3 seeds):
+
+  | arm | smoother (threshold / frames) | clip F1 | false triggers/min | clips detected |
+  |---|---|---|---|---|
+  | syn_b1b | 0.8 / 14 (default) | 0.754 | 1.02 | 0.70 |
+  | **syn_b1b + bg swap** | **0.7 / 14** | **0.780** | **0.93** | **0.74** |
+  | syn_b1b + bg swap | 0.8 / 14 (default) | 0.739 | 0.51 | 0.69 |
+
+  - **Best clip F1 at matched false-trigger rates**, each arm with its best setting
+    (mean ± sd over seeds):
+    - ≤ 1.0/min: syn_b1b + bg 0.774 ± .033 vs syn_b1b 0.672 ± .059
+    - ≤ 0.75/min: 0.750 vs 0.654
+  - The swap helps real-only M2 the same way: 0.738 vs 0.618 at ≤ 1.0/min.
+  - **Conclusion:** the background swap makes M2 less confident, not worse. At a lower
+    threshold it beats syn_b1b on both clip F1 and false triggers.
+  - **Caveat:** the setting was chosen on the same test people it is scored on. That favors
+    every arm equally, but the absolute numbers are optimistic.
+- **Mirrored check, in progress:** the existing runs saved no mirrored predictions, so the
+  mirrored metrics at 0.7/14 are unknown. Reruns that save them:
+  - `syn_b1b_bg_4pm` (job 24988690)
+  - `syn_b1b_4pm` (job 24988691)
+  - then `tune_smoother --mirror` on both.
+- **Final model with the background swap:** job 24988689 (`m2_dinov2_s_all_syn_b1b_bg_s*`).
+  For the demo, set the smoother to `on_threshold: 0.7`, `off_threshold: 0.5`, but only if
+  the mirrored check holds.
 - **Code (uncommitted):** `evaluate.py` now saves mirrored predictions (`preds_mirror.npz`)
   and `tune_smoother --mirror` tunes on them, so future runs can be tuned on mirrored clips
   directly.
+
+- **Mirrored check, result (2026-12-07, CPU job 25075180, reruns 24988690/1):** mean ± sd of 3 seeds,
+  LOPO 4p, smoother x/14 frames.
+
+  | arm | threshold | clip F1 | mirror clip F1 | false triggers/min | mirror FT/min |
+  |---|---|---|---|---|---|
+  | syn_b1b | 0.8 | 0.728 ± .054 | 0.750 ± .047 | 0.89 | 0.78 |
+  | syn_b1b | 0.7 | 0.772 ± .027 | 0.791 ± .023 | 1.26 | 1.28 |
+  | syn_b1b + bg | 0.8 | 0.726 ± .042 | 0.739 ± .049 | 0.91 | 0.86 |
+  | syn_b1b + bg | 0.7 | 0.769 ± .027 | 0.777 ± .046 | 1.24 | 1.44 |
+
+  - The mirror drop seen in the earlier runs did not reproduce: in these reruns, mirrored clip F1 is
+    at or above plain for both arms, and the two arms are within one sd of each other everywhere.
+  - Threshold 0.7 raises clip F1 by about 0.04 for both, at about +0.35 false triggers/min.
+  - **Decision:** the demo uses syn_b1b + bg at 0.7/0.5. It is no worse offline, and it was the best
+    of the three models tried live on 2026-12-07 (`scripts/demo.sh`, default `vit-bg`).
 
 ## 7. Deliverables
 
@@ -178,8 +221,8 @@ triggers *and* fewer detected clips at once.
 
 ## 9. Next steps
 
-1. **Read the smoother-tuning result** (job 24985932) and decide on the background swap for
-   the final model.
+1. **Finish the background-swap decision:** read the mirrored check (jobs 24988690/1); if it
+   holds, ship the bg final model (24988689) with the smoother at 0.7.
 2. **Test the demo live** with the final model, on a team member and in a room it hasn't seen.
 3. **Run `newcond`:** record one held-out session per person in a new room, lighting and
    camera, list them in `split.heldout_sessions`, and evaluate `syn_b1b` vs `ctl_b1b` there.

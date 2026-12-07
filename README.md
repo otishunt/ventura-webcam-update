@@ -12,7 +12,8 @@ classic augmentation.
 
 > **Where to go next:** [docs/RUNBOOK.md](docs/RUNBOOK.md) has setup and commands for the
 > Mac and NCSA Delta. [docs/HANDOFF.md](docs/HANDOFF.md) has the full design, constraints
-> and decision log. [meme-recorder/](meme-recorder/README.md) is the recording app.
+> and decision log. [docs/RESULTS.md](docs/RESULTS.md) has the current results, shortcomings
+> and next steps. [meme-recorder/](meme-recorder/README.md) is the recording app.
 
 ---
 
@@ -186,6 +187,39 @@ Laptop webcam → MediaPipe and crops → model → smoother → when a meme fir
 replaces the feed. Every step only looks backward in time, as the live stream requires.
 The target is at least 15 frames per second end to end on an M4 MacBook.
 
+Built in `memepose/demo.py`. It uses the same landmark extraction, crop box and smoother as
+training and evaluation. The smoother is stepped on a 30 Hz clock, so its timing matches the
+recordings whatever frame rate the laptop reaches. The model is M2 trained on all four people
+(`--split all`, the syn_b1b recipe). M1 has a higher clip F1, but three times the false
+triggers per minute, and false triggers are what ruin a live demo.
+
+```bash
+bash scripts/demo.sh                # M2 ViT + background swap, threshold 0.7, fullscreen: for the talk
+bash scripts/demo.sh vit            # M2 ViT (syn_b1b), threshold 0.8
+bash scripts/demo.sh gru --debug    # M1 landmark GRU, windowed with the debug overlay
+bash scripts/demo.sh gru-nm         # M1 GRU + near-miss windows (fewer false triggers)
+```
+
+Each choice runs the 3-seed final model trained on all four people (`runs/final/`, git-ignored)
+and works offline. The GRU sees the same ~1 s landmark windows as in training: landmarks are
+buffered on the 30 Hz clock, and a test checks that its live windows match the offline ones.
+
+- **Keys:** `d` debug overlay (fps, top classes, crop box), `m` mirror the preview,
+  `f` fullscreen, `q`/Esc quit.
+- **Options:**
+  - `--tta-flip`: also score the mirrored crop
+  - `--camera N`: pick a camera
+  - `--video f.mp4 --log probs.csv --no-window`: run offline on a file
+- **Speed on the Mac (MPS):** MediaPipe about 12 ms, DINOv2-S about 11 ms per model. The
+  three-seed ensemble takes 34 ms, about 20 fps end to end; a single seed reaches about 40 fps.
+  The GRU adds about 2.5 ms (features 0.2 ms, network 2.2 ms), so M1 keeps up with the camera.
+- **Nothing is recorded or saved,** except the optional probability log.
+- **Layout:** camera on the left; a panel on the right shows the meme when it fires, and while a
+  pose is building, which meme and a bar for how close it is (`--layout replace` for the old view).
+- **Status (2026-12-07):** tried live. The default is the background-swap ViT at threshold 0.7;
+  it worked well and holds up on mirrored clips ([RESULTS.md](docs/RESULTS.md) §6). Live it runs
+  at about 10 fps with the 3-seed ensemble, the GRU at about 15 fps.
+
 ## Where things run
 
 | | Mac | NCSA Delta (`bjeg`) |
@@ -219,12 +253,14 @@ The target is at least 15 frames per second end to end on an M4 MacBook.
 | ✅ | Recorder app, local-only launcher, protocol 2026.4 (11 memes) |
 | ✅ | Landmark extraction, refined labels, M0 rules, M1 GRU/TCN, LOPO/new-conditions evaluation, metrics |
 | ✅ | Synthetic pipeline: frame selection, crops, attribute plan, Qwen/klein backends, L4 checks, acceptance reports |
-| ✅ | Mac and Delta configs, Slurm jobs; 16 tests passing on stand-in data |
-| ⬜ | Record all four people (several sessions each + one held-out session) |
-| ⬜ | Causal ("streaming") feature mode and the live demo |
-| 🟨 | M2 frame model (built: DINOv2 ViT-S / EfficientNet-B0; first Delta runs pending) |
-| ⬜ | 20-frame prompt prototype → prompt sweep → bulk generation on Delta |
-| ⬜ | Training matrix, ablations, report and presentation (mid-December) |
+| ✅ | Mac and Delta configs, Slurm jobs; 38 tests passing on stand-in data |
+| 🟨 | Recordings: 4 people, 663 clips; held-out sessions for `newcond` not recorded yet |
+| ✅ | M2 frame model (DINOv2 ViT-S), LOPO results for 4 people ([RESULTS.md](docs/RESULTS.md)) |
+| ✅ | Prompt prototypes, klein4b vs Qwen comparison, bulk generation (batch1, 1b, 2) |
+| ✅ | Training matrix: synthetic vs control, flip, augmentation, ratio, background swap, near-miss |
+| ✅ | Final model trained on all four people (`--split all`) |
+| 🟨 | Live demo: built and tested offline; not yet tried live on a person |
+| ⬜ | Report and presentation (mid-December) |
 
 ## Repository layout
 
@@ -235,7 +271,7 @@ configs/              pipeline.yaml (classes, settings), mac.yaml, delta.yaml, g
 scripts/              setup_mac.sh, run_mac.sh, model download
 slurm/                Delta jobs: setup, model download, generation array, baselines
 tests/                unit + end-to-end tests on stand-in data
-docs/                 RUNBOOK.md (how to run), HANDOFF.md (design + decisions)
+docs/                 RUNBOOK.md (how to run), HANDOFF.md (design + decisions), RESULTS.md, model.md
 ```
 
 ## References

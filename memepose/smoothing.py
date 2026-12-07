@@ -49,6 +49,12 @@ class Smoother:
                 self.shown, self._low_n = self.no_meme, 0
         return self.shown
 
+    def progress(self) -> tuple[int, float]:
+        """(candidate meme, fraction of on_frames it has held): how close the next trigger is."""
+        if self._cand == self.no_meme or self._cand == self.shown:
+            return self.no_meme, 0.0
+        return self._cand, min(1.0, self._cand_n / max(self.on_frames, 1))
+
     def run(self, probs: np.ndarray) -> np.ndarray:
         self.reset()
         return np.array([self.step(p) for p in probs], np.int64)
