@@ -200,6 +200,10 @@ bash scripts/demo.sh gru --debug    # M1 landmark GRU, windowed with the debug o
 bash scripts/demo.sh gru-nm         # M1 GRU + near-miss windows (fewer false triggers)
 ```
 
+A browser version of the `vit-bg` demo is in [`web/`](web/README.md): a static page with one
+seed of the ViT as ONNX, nothing to install, and no video leaving the device. Tests check it
+against this pipeline.
+
 Each choice runs the 3-seed final model trained on all four people (`runs/final/`, git-ignored)
 and works offline. The GRU sees the same ~1 s landmark windows as in training: landmarks are
 buffered on the 30 Hz clock, and a test checks that its live windows match the offline ones.
