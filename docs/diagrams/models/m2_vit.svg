@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 215" width="890" height="215" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="M2 ViT architecture"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="890" height="215" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">M2: image model (DINOv2 ViT-S)</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Pretrained on images, then fine-tuned on our crops</text>
+<rect x="16" y="94" width="110" height="70" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="71.0" y="125.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Image crop</text>
+<text x="71.0" y="141.5" font-size="12" fill="#5f6b7a" text-anchor="middle">224 x 224 px</text>
+<rect x="156" y="101" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="156" y="115" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="156" y="129" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="156" y="143" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="170" y="101" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="170" y="115" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="170" y="129" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="170" y="143" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="184" y="101" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="184" y="115" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="184" y="129" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="184" y="143" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="198" y="101" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="198" y="115" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="198" y="129" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/><rect x="198" y="143" width="12" height="12" fill="#e6f0fa" stroke="#2563a8" stroke-width="0.8"/>
+<text x="183" y="178" font-size="12" fill="#5f6b7a" text-anchor="middle">256 patches</text>
+<text x="183" y="193" font-size="12" fill="#5f6b7a" text-anchor="middle">14 px each</text>
+<polyline points="126,129 152,129" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<polyline points="214,129 240,129" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="240" y="89" width="130" height="80" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="305.0" y="117.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Transformer</text>
+<text x="305.0" y="133.5" font-size="12" fill="#5f6b7a" text-anchor="middle">DINOv2-S</text>
+<text x="305.0" y="149.5" font-size="12" fill="#5f6b7a" text-anchor="middle">22M parameters</text>
+<rect x="416" y="64" width="150" height="54" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="491.0" y="87.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Summary token</text>
+<text x="491.0" y="103.5" font-size="12" fill="#5f6b7a" text-anchor="middle">384 numbers</text>
+<rect x="416" y="140" width="150" height="54" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="491.0" y="163.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Patch average</text>
+<text x="491.0" y="179.5" font-size="12" fill="#5f6b7a" text-anchor="middle">384 numbers</text>
+<polyline points="370,115 393,115 393,91 416,91" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<polyline points="370,143 393,143 393,167 416,167" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="616" y="94" width="120" height="70" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="676.0" y="125.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Linear layer</text>
+<text x="676.0" y="141.5" font-size="12" fill="#5f6b7a" text-anchor="middle">768 to 12</text>
+<polyline points="566,91 590,91 590,118 616,118" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<polyline points="566,167 590,167 590,140 616,140" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="774" y="94" width="100" height="70" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="824.0" y="125.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">12 classes</text>
+<text x="824.0" y="141.5" font-size="12" fill="#5f6b7a" text-anchor="middle">per frame</text>
+<polyline points="736,129 774,129" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>

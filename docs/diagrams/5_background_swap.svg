@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 185" width="690" height="185" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Background swap"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="690" height="185" fill="#fff"/>
+<rect x="10" y="20" width="120" height="110" rx="0" fill="#e6f0fa" stroke="none" stroke-width="1.3" />
+<rect x="22" y="32" width="30" height="36" rx="0" fill="#fff" stroke="#b9cfe6" stroke-width="1.3" />
+<line x1="10" y1="104" x2="130" y2="104" stroke="#b9cfe6" stroke-width="1.2"/>
+<g fill="#2563a8"><circle cx="70" cy="58" r="20"/><path d="M32 130 C32 92 54 84 70 84 C86 84 108 92 108 130z"/></g>
+<rect x="10" y="20" width="120" height="110" rx="0" fill="none" stroke="#8a95a3" stroke-width="1.3" />
+<rect x="190" y="20" width="120" height="110" rx="0" fill="#1f2933" stroke="none" stroke-width="1.3" />
+<g fill="#fff"><circle cx="250" cy="58" r="20"/><path d="M212 130 C212 92 234 84 250 84 C266 84 288 92 288 130z"/></g>
+<rect x="190" y="20" width="120" height="110" rx="0" fill="none" stroke="#8a95a3" stroke-width="1.3" />
+<rect x="370" y="20" width="120" height="110" rx="0" fill="#fdeede" stroke="none" stroke-width="1.3" />
+<line x1="454" y1="36" x2="484" y2="36" stroke="#e0b48f" stroke-width="1.2"/>
+<line x1="454" y1="56" x2="484" y2="56" stroke="#e0b48f" stroke-width="1.2"/>
+<line x1="454" y1="76" x2="484" y2="76" stroke="#e0b48f" stroke-width="1.2"/>
+<rect x="378" y="30" width="22" height="60" rx="0" fill="#fff" stroke="#e0b48f" stroke-width="1.3" />
+<rect x="370" y="20" width="120" height="110" rx="0" fill="none" stroke="#8a95a3" stroke-width="1.3" />
+<rect x="560" y="20" width="120" height="110" rx="0" fill="#fdeede" stroke="none" stroke-width="1.3" />
+<line x1="644" y1="36" x2="674" y2="36" stroke="#e0b48f" stroke-width="1.2"/>
+<line x1="644" y1="56" x2="674" y2="56" stroke="#e0b48f" stroke-width="1.2"/>
+<line x1="644" y1="76" x2="674" y2="76" stroke="#e0b48f" stroke-width="1.2"/>
+<rect x="568" y="30" width="22" height="60" rx="0" fill="#fff" stroke="#e0b48f" stroke-width="1.3" />
+<g fill="#2563a8"><circle cx="620" cy="58" r="20"/><path d="M582 130 C582 92 604 84 620 84 C636 84 658 92 658 130z"/></g>
+<rect x="560" y="20" width="120" height="110" rx="0" fill="none" stroke="#8a95a3" stroke-width="1.3" />
+<text x="70" y="150" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">Training crop</text>
+<text x="70" y="167" font-size="12" fill="#5f6b7a" text-anchor="middle"></text>
+<text x="250" y="150" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">Person mask</text>
+<text x="250" y="167" font-size="12" fill="#5f6b7a" text-anchor="middle"></text>
+<text x="430" y="150" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">Random room</text>
+<text x="430" y="167" font-size="12" fill="#5f6b7a" text-anchor="middle">indoor photo</text>
+<text x="620" y="150" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">New crop</text>
+<text x="620" y="167" font-size="12" fill="#5f6b7a" text-anchor="middle">same label</text>
+<polyline points="134,75 186,75" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="340" y="82" font-size="22" fill="#5f6b7a" text-anchor="middle">+</text>
+<polyline points="494,75 556,75" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>

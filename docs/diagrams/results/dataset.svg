@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 265" width="642" height="265" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Our recordings"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="642" height="265" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Our recordings</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Clips scored, by test person</text>
+<rect x="16" y="60" width="610" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600"></text>
+<text x="196.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Meme clips</text>
+<text x="326.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Look-alike clips</text>
+<text x="461.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Free behavior</text>
+<text x="576.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Total</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">Person 1</text>
+<text x="196.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">129</text>
+<text x="326.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">36</text>
+<text x="461.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">4</text>
+<text x="576.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">169</text>
+<line x1="16" y1="118" x2="626" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start">Person 2</text>
+<text x="196.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">143</text>
+<text x="326.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">38</text>
+<text x="461.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">4</text>
+<text x="576.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">185</text>
+<line x1="16" y1="146" x2="626" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">Person 3</text>
+<text x="196.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">99</text>
+<text x="326.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">27</text>
+<text x="461.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">3</text>
+<text x="576.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">129</text>
+<line x1="16" y1="174" x2="626" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="193" font-size="13" fill="#1f2933" text-anchor="start">Person 4</text>
+<text x="196.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">132</text>
+<text x="326.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">36</text>
+<text x="461.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">4</text>
+<text x="576.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">172</text>
+<line x1="16" y1="202" x2="626" y2="202" stroke="#e4e8ed" stroke-width="1.2"/>
+<rect x="16" y="202" width="610" height="28" rx="0" fill="#e6f0fa" stroke="none" stroke-width="1.3" />
+<text x="26" y="221" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">All</text>
+<text x="196.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">503</text>
+<text x="326.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">137</text>
+<text x="461.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">15</text>
+<text x="576.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">655</text>
+<line x1="16" y1="230" x2="626" y2="230" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="16" y="252" font-size="12" fill="#5f6b7a" text-anchor="start">663 clips were recorded; 655 are used for testing.</text>
+</svg>

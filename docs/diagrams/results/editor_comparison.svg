@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582 237" width="582" height="237" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Image editors compared"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="582" height="237" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Image editors compared</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Same 96 edits on both</text>
+<rect x="16" y="60" width="550" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600"></text>
+<text x="321.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">FLUX.2 klein</text>
+<text x="481.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Qwen-Image-Edit</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">Edits accepted</text>
+<text x="321.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">47.9%</text>
+<text x="481.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">41.7%</text>
+<line x1="16" y1="118" x2="566" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start">Time per edit (median)</text>
+<text x="321.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">2.2 s</text>
+<text x="481.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">23.8 s</text>
+<line x1="16" y1="146" x2="566" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">GPU</text>
+<text x="321.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">A40</text>
+<text x="481.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">H200</text>
+<line x1="16" y1="174" x2="566" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="193" font-size="13" fill="#1f2933" text-anchor="start">Team liked the look more</text>
+<text x="321.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle"></text>
+<text x="481.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">yes</text>
+<line x1="16" y1="202" x2="566" y2="202" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="16" y="224" font-size="12" fill="#5f6b7a" text-anchor="start">klein gives about 10 times the accepted edits per GPU-hour.</text>
+</svg>

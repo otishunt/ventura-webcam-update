@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 209" width="742" height="209" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Synthetic batches"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="742" height="209" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Synthetic batches</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">FLUX.2 klein edits that passed the label check</text>
+<rect x="16" y="60" width="710" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">Batch</text>
+<text x="171.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Edits</text>
+<text x="266.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Accepted</text>
+<text x="356.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Rate</text>
+<text x="561.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">What changed</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">Batch 1</text>
+<text x="171.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">4,234</text>
+<text x="266.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">2,473</text>
+<text x="356.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">58%</text>
+<text x="561.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">2 variants per source frame</text>
+<line x1="16" y1="118" x2="726" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<rect x="16" y="118" width="710" height="28" rx="0" fill="#e6f0fa" stroke="none" stroke-width="1.3" />
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">Batch 1b</text>
+<text x="171.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">5,673</text>
+<text x="266.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">3,081</text>
+<text x="356.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">54%</text>
+<text x="561.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">fixed checks, retried rejects</text>
+<line x1="16" y1="146" x2="726" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">Batch 2</text>
+<text x="171.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">14,788</text>
+<text x="266.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">8,317</text>
+<text x="356.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">56%</text>
+<text x="561.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">more frames, aimed at weak memes</text>
+<line x1="16" y1="174" x2="726" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="16" y="196" font-size="12" fill="#5f6b7a" text-anchor="start">Batch 1b trains the final model.</text>
+</svg>

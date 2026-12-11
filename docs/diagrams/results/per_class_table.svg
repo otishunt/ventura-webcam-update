@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 444" width="532" height="444" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="F1 for each meme"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="532" height="444" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">F1 for each meme</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Frame F1, mean of 3 seeds; within 0.02 counts as a tie</text>
+<rect x="16" y="60" width="500" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">Class</text>
+<text x="241.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">M1 GRU</text>
+<text x="351.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">M2 + edits</text>
+<text x="461.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Better</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">timeout</text>
+<text x="241.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">0.82</text>
+<text x="351.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">0.95</text>
+<text x="461.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">M2</text>
+<line x1="16" y1="118" x2="516" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start">pure cinema</text>
+<text x="241.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.94</text>
+<text x="351.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.93</text>
+<text x="461.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">tie</text>
+<line x1="16" y1="146" x2="516" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">no meme</text>
+<text x="241.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">0.92</text>
+<text x="351.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">0.93</text>
+<text x="461.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">tie</text>
+<line x1="16" y1="174" x2="516" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="193" font-size="13" fill="#1f2933" text-anchor="start">hands on head</text>
+<text x="241.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.93</text>
+<text x="351.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.93</text>
+<text x="461.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">tie</text>
+<line x1="16" y1="202" x2="516" y2="202" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="221" font-size="13" fill="#1f2933" text-anchor="start">arms raised</text>
+<text x="241.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">0.88</text>
+<text x="351.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">0.92</text>
+<text x="461.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">M2</text>
+<line x1="16" y1="230" x2="516" y2="230" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="249" font-size="13" fill="#1f2933" text-anchor="start">point sideways</text>
+<text x="241.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.65</text>
+<text x="351.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.89</text>
+<text x="461.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">M2</text>
+<line x1="16" y1="258" x2="516" y2="258" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="277" font-size="13" fill="#1f2933" text-anchor="start">pinch grin</text>
+<text x="241.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.86</text>
+<text x="351.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.85</text>
+<text x="461.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">tie</text>
+<line x1="16" y1="286" x2="516" y2="286" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="305" font-size="13" fill="#1f2933" text-anchor="start">point at self</text>
+<text x="241.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle">0.73</text>
+<text x="351.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle">0.82</text>
+<text x="461.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle">M2</text>
+<line x1="16" y1="314" x2="516" y2="314" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="333" font-size="13" fill="#1f2933" text-anchor="start">shrek side eye</text>
+<text x="241.0" y="333" font-size="13" fill="#1f2933" text-anchor="middle">0.83</text>
+<text x="351.0" y="333" font-size="13" fill="#1f2933" text-anchor="middle">0.77</text>
+<text x="461.0" y="333" font-size="13" fill="#1f2933" text-anchor="middle">M1</text>
+<line x1="16" y1="342" x2="516" y2="342" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="361" font-size="13" fill="#1f2933" text-anchor="start">holding laugh</text>
+<text x="241.0" y="361" font-size="13" fill="#1f2933" text-anchor="middle">0.75</text>
+<text x="351.0" y="361" font-size="13" fill="#1f2933" text-anchor="middle">0.65</text>
+<text x="461.0" y="361" font-size="13" fill="#1f2933" text-anchor="middle">M1</text>
+<line x1="16" y1="370" x2="516" y2="370" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="389" font-size="13" fill="#1f2933" text-anchor="start">confused tilt</text>
+<text x="241.0" y="389" font-size="13" fill="#1f2933" text-anchor="middle">0.43</text>
+<text x="351.0" y="389" font-size="13" fill="#1f2933" text-anchor="middle">0.61</text>
+<text x="461.0" y="389" font-size="13" fill="#1f2933" text-anchor="middle">M2</text>
+<line x1="16" y1="398" x2="516" y2="398" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="417" font-size="13" fill="#1f2933" text-anchor="start">sleepy squint</text>
+<text x="241.0" y="417" font-size="13" fill="#1f2933" text-anchor="middle">0.28</text>
+<text x="351.0" y="417" font-size="13" fill="#1f2933" text-anchor="middle">0.24</text>
+<text x="461.0" y="417" font-size="13" fill="#1f2933" text-anchor="middle">M1</text>
+<line x1="16" y1="426" x2="516" y2="426" stroke="#e4e8ed" stroke-width="1.2"/>
+</svg>

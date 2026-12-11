@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 225" width="790" height="225" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Making and checking synthetic edits"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="790" height="225" fill="#fff"/>
+<rect x="10" y="62" width="120" height="60" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="70.0" y="88.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Our own frame</text>
+<text x="70.0" y="104.5" font-size="12" fill="#5f6b7a" text-anchor="middle">known label</text>
+<rect x="190" y="62" width="150" height="60" rx="6" fill="#fdeede" stroke="#c2570c" stroke-width="1.3" />
+<text x="265.0" y="88.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Image editor</text>
+<text x="265.0" y="104.5" font-size="12" fill="#5f6b7a" text-anchor="middle">FLUX.2 klein</text>
+<rect x="410" y="62" width="150" height="60" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="485.0" y="88.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Label check</text>
+<text x="485.0" y="104.5" font-size="12" fill="#5f6b7a" text-anchor="middle">MediaPipe reruns</text>
+<rect x="640" y="20" width="140" height="60" rx="6" fill="#fdeede" stroke="#c2570c" stroke-width="1.3" />
+<text x="710.0" y="46.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Accepted</text>
+<text x="710.0" y="62.5" font-size="12" fill="#5f6b7a" text-anchor="middle">3,081 (54%)</text>
+<rect x="640" y="108" width="140" height="60" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="710.0" y="134.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Rejected</text>
+<text x="710.0" y="150.5" font-size="12" fill="#5f6b7a" text-anchor="middle">2,592 (46%)</text>
+<polyline points="130,92 190,92" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<polyline points="340,92 410,92" fill="none" stroke="#c2570c" stroke-width="1.6" marker-end="url(#o)"/>
+<text x="375" y="86" font-size="12" fill="#c2570c" text-anchor="middle">edit</text>
+<polyline points="560,84 600,84 600,50 640,50" fill="none" stroke="#c2570c" stroke-width="1.6" marker-end="url(#o)"/>
+<text x="618" y="44" font-size="12" fill="#c2570c" text-anchor="middle">pass</text>
+<polyline points="560,100 600,100 600,138 640,138" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="618" y="132" font-size="12" fill="#5f6b7a" text-anchor="middle">fail</text>
+<text x="265" y="145" font-size="12" fill="#5f6b7a" text-anchor="middle">Changes: skin tone, age, hair</text>
+<text x="265" y="161" font-size="12" fill="#5f6b7a" text-anchor="middle">or gender presentation, plus</text>
+<text x="265" y="177" font-size="12" fill="#5f6b7a" text-anchor="middle">clothing, background, lighting</text>
+<text x="485" y="145" font-size="12" fill="#5f6b7a" text-anchor="middle">Must match: expression,</text>
+<text x="485" y="161" font-size="12" fill="#5f6b7a" text-anchor="middle">head tilt, hands, fingers,</text>
+<text x="485" y="177" font-size="12" fill="#5f6b7a" text-anchor="middle">arms, meme score</text>
+<text x="395" y="213" font-size="12" fill="#5f6b7a" text-anchor="middle">The edit keeps the original label, so the pose must not change</text>
+</svg>

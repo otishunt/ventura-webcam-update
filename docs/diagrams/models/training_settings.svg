@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 332" width="722" height="332" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Training settings"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="722" height="332" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Training settings</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Used in every fold</text>
+<rect x="16" y="60" width="690" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600"></text>
+<text x="316.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">M1 GRU</text>
+<text x="571.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">M2 ViT</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">Optimizer</text>
+<text x="316.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">AdamW</text>
+<text x="571.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">AdamW</text>
+<line x1="16" y1="118" x2="706" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start">Learning rate</text>
+<text x="316.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.001</text>
+<text x="571.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.00002 backbone, 0.001 head</text>
+<line x1="16" y1="146" x2="706" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">Epochs (at most)</text>
+<text x="316.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">40</text>
+<text x="571.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">10</text>
+<line x1="16" y1="174" x2="706" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="193" font-size="13" fill="#1f2933" text-anchor="start">Early stopping</text>
+<text x="316.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">after 8 without gain</text>
+<text x="571.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">after 3 without gain</text>
+<line x1="16" y1="202" x2="706" y2="202" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="221" font-size="13" fill="#1f2933" text-anchor="start">Batch size</text>
+<text x="316.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">256</text>
+<text x="571.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">64</text>
+<line x1="16" y1="230" x2="706" y2="230" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="249" font-size="13" fill="#1f2933" text-anchor="start">Dropout</text>
+<text x="316.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.3</text>
+<text x="571.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.1</text>
+<line x1="16" y1="258" x2="706" y2="258" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="277" font-size="13" fill="#1f2933" text-anchor="start">Validation</text>
+<text x="316.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">15% of training clips</text>
+<text x="571.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">15% of training clips</text>
+<line x1="16" y1="286" x2="706" y2="286" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="305" font-size="13" fill="#1f2933" text-anchor="start">Augmentation</text>
+<text x="316.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle">flip, noise, speed, dropped parts</text>
+<text x="571.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle">flip, zoom, shift, color, gray</text>
+<line x1="16" y1="314" x2="706" y2="314" stroke="#e4e8ed" stroke-width="1.2"/>
+</svg>

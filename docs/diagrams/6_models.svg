@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 250" width="740" height="250" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The three models"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="740" height="250" fill="#fff"/>
+<rect x="10" y="15" width="140" height="56" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="80.0" y="39.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Landmarks</text>
+<text x="80.0" y="55.5" font-size="12" fill="#5f6b7a" text-anchor="middle">1 frame</text>
+<rect x="210" y="15" width="220" height="56" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="320.0" y="39.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">M0: rules</text>
+<text x="320.0" y="55.5" font-size="12" fill="#5f6b7a" text-anchor="middle">hand-written, fitted thresholds</text>
+<polyline points="150,43 210,43" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="10" y="95" width="140" height="56" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="80.0" y="119.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Landmarks</text>
+<text x="80.0" y="135.5" font-size="12" fill="#5f6b7a" text-anchor="middle">1 s = 30 frames</text>
+<rect x="210" y="95" width="220" height="56" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="320.0" y="119.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">M1: GRU</text>
+<text x="320.0" y="135.5" font-size="12" fill="#5f6b7a" text-anchor="middle">2 layers, 128 units</text>
+<polyline points="150,123 210,123" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="10" y="175" width="140" height="56" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="80.0" y="199.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Image crop</text>
+<text x="80.0" y="215.5" font-size="12" fill="#5f6b7a" text-anchor="middle">224 x 224 px</text>
+<rect x="210" y="175" width="220" height="56" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="320.0" y="199.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">M2: ViT</text>
+<text x="320.0" y="215.5" font-size="12" fill="#5f6b7a" text-anchor="middle">DINOv2-S, fine-tuned</text>
+<polyline points="150,203 210,203" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="500" y="87" width="110" height="72" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="555.0" y="111.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">12 classes</text>
+<text x="555.0" y="127.5" font-size="12" fill="#5f6b7a" text-anchor="middle">11 memes</text>
+<text x="555.0" y="143.5" font-size="12" fill="#5f6b7a" text-anchor="middle">+ no_meme</text>
+<rect x="650" y="87" width="80" height="72" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="690.0" y="119.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Smoother</text>
+<text x="690.0" y="135.5" font-size="12" fill="#5f6b7a" text-anchor="middle">on / off</text>
+<polyline points="430,43 465,43 465,105 500,105" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<polyline points="430,123 500,123" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<polyline points="430,203 465,203 465,141 500,141" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<polyline points="610,123 650,123" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>
