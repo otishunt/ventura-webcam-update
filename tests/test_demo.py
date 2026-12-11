@@ -179,3 +179,47 @@ def test_smoother_progress_counts_toward_trigger():
     sm.step(p)
     sm.step(p)
     assert sm.shown == 0 and sm.progress() == (NO_MEME, 0.0)
+
+
+class PersonExtractor:
+    """Face + shoulders at shoulder_y; hanging wrists 0.35 of the frame lower (visible)."""
+    def __init__(self, shoulder_y):
+        self.sy, self.stamps = shoulder_y, []
+
+    def process(self, rgb, t_ms, out, i):
+        self.stamps.append(t_ms)
+        sy = self.sy
+        out.face[i] = (0.5, sy - 0.15, 0.0)
+        out.face[i, C.FACE_EYE_OUTER_L, :2] = (0.47, sy - 0.17)
+        out.face[i, C.FACE_EYE_OUTER_R, :2] = (0.53, sy - 0.17)
+        out.pose[i] = (0.5, sy, 0.0, 0.1)
+        out.pose[i, C.L_SHOULDER] = (0.42, sy, 0.0, 0.9)
+        out.pose[i, C.R_SHOULDER] = (0.58, sy, 0.0, 0.9)
+        out.pose[i, C.L_WRIST] = (0.40, sy + 0.35, 0.0, 0.9)
+        out.pose[i, C.R_WRIST] = (0.60, sy + 0.35, 0.0, 0.9)
+
+
+def make_person(shoulder_y, cut):
+    from memepose.demo import LivePipeline
+    sm = Smoother(no_meme=NO_MEME, on_threshold=0.8, off_threshold=0.6, on_frames=6, off_frames=3)
+    ex, m = PersonExtractor(shoulder_y), StubModel()
+    return LivePipeline(ex, [m], sm, N_CLASSES, NO_MEME, crop_size=64, seated_cut=cut), m
+
+
+def test_seated_cut_hides_hanging_arms_of_a_standing_person():
+    frame = np.full((480, 640, 3), 255, np.uint8)
+    off, m_off = make_person(0.35, None)
+    on, m_on = make_person(0.35, 0.67)
+    a, b = off.step(frame, 0), on.step(frame, 0)
+    assert b["y_cut"] is not None and a["y_cut"] is None
+    assert b["box"][2] < a["box"][2]  # the crop no longer stretches down to the hips
+    assert (m_on.seen[0][-1] == 0).all() and (m_off.seen[0][-1] == 255).all()  # below the cut is black
+
+
+def test_seated_cut_is_a_no_op_for_a_seated_person():
+    frame = np.full((480, 640, 3), 255, np.uint8)
+    off, m_off = make_person(0.9, None)
+    on, m_on = make_person(0.9, 0.67)
+    a, b = off.step(frame, 0), on.step(frame, 0)
+    assert b["y_cut"] is None and a["box"] == b["box"]
+    assert np.array_equal(m_off.seen[0], m_on.seen[0])
