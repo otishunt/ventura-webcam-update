@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Accuracy against false triggers"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="680" height="400" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">M1 finds more memes, M2 makes fewer mistakes</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Clip F1 against false triggers per minute (upper left is best)</text>
+<line x1="70" y1="340.0" x2="650" y2="340.0" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="62" y="344.0" font-size="12" fill="#5f6b7a" text-anchor="end">0.68</text>
+<line x1="70" y1="264.28571428571445" x2="650" y2="264.28571428571445" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="62" y="268.28571428571445" font-size="12" fill="#5f6b7a" text-anchor="end">0.72</text>
+<line x1="70" y1="188.57142857142867" x2="650" y2="188.57142857142867" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="62" y="192.57142857142867" font-size="12" fill="#5f6b7a" text-anchor="end">0.76</text>
+<line x1="70" y1="112.85714285714289" x2="650" y2="112.85714285714289" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="62" y="116.85714285714289" font-size="12" fill="#5f6b7a" text-anchor="end">0.80</text>
+<text x="70" y="359" font-size="12" fill="#5f6b7a" text-anchor="middle">0</text>
+<text x="235" y="359" font-size="12" fill="#5f6b7a" text-anchor="middle">1</text>
+<text x="400" y="359" font-size="12" fill="#5f6b7a" text-anchor="middle">2</text>
+<text x="565" y="359" font-size="12" fill="#5f6b7a" text-anchor="middle">3</text>
+<text x="360" y="386" font-size="12" fill="#5f6b7a" text-anchor="middle">False triggers per minute</text>
+<text x="16" y="66" font-size="12" fill="#5f6b7a" text-anchor="start">Clip F1</text>
+<circle cx="570.0" cy="105.3" r="5.5" fill="#2563a8" stroke="#fff" stroke-width="2"/>
+<text x="558.95" y="109.2857142857143" font-size="12" fill="#1f2933" text-anchor="end">M1 GRU</text>
+<circle cx="386.8" cy="169.6" r="5.5" fill="#2563a8" stroke="#fff" stroke-width="2"/>
+<text x="397.8" y="173.64285714285722" font-size="12" fill="#1f2933" text-anchor="start">M1 + near-miss</text>
+<circle cx="220.2" cy="258.6" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="228.15" y="250.607142857143" font-size="12" fill="#1f2933" text-anchor="start">M2 real only</text>
+<circle cx="230.0" cy="199.9" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="241.04999999999998" y="199.9285714285715" font-size="12" fill="#1f2933" text-anchor="start">M2 + edits</text>
+<circle cx="183.8" cy="256.7" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="172.85" y="264.7142857142859" font-size="12" fill="#1f2933" text-anchor="end">M2 + swap</text>
+<circle cx="149.2" cy="228.3" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="169.2" y="215.32142857142867" font-size="12" fill="#1f2933" text-anchor="middle">M2 + edits + swap</text>
+<circle cx="251.5" cy="271.9" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="262.5" y="283.857142857143" font-size="12" fill="#1f2933" text-anchor="start">M2 control</text>
+<circle cx="540.0" cy="62.0" r="5.5" fill="#2563a8" stroke="#fff" stroke-width="2"/>
+<text x="551" y="66" font-size="12" fill="#1f2933" text-anchor="start">M1</text>
+<circle cx="583.2" cy="62.0" r="5.5" fill="#c2570c" stroke="#fff" stroke-width="2"/>
+<text x="594.2" y="66" font-size="12" fill="#1f2933" text-anchor="start">M2</text>
+</svg>

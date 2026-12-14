@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 180" width="860" height="180" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Live demo"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="860" height="180" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Live demo, frame by frame</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Default model: M2 with synthetic edits and background swap</text>
+<rect x="16" y="70" width="100" height="78" rx="6" fill="#e6f0fa" stroke="#2563a8" stroke-width="1.3" />
+<text x="66.0" y="105.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Webcam</text>
+<text x="66.0" y="121.5" font-size="12" fill="#5f6b7a" text-anchor="middle">video</text>
+<rect x="146" y="70" width="120" height="78" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="206.0" y="97.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">MediaPipe</text>
+<text x="206.0" y="113.5" font-size="12" fill="#5f6b7a" text-anchor="middle">find the person</text>
+<text x="206.0" y="129.5" font-size="12" fill="#5f6b7a" text-anchor="middle">12 ms</text>
+<polyline points="116,109.0 146,109.0" fill="none" stroke="#2563a8" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="296" y="70" width="100" height="78" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="346.0" y="105.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Crop</text>
+<text x="346.0" y="121.5" font-size="12" fill="#5f6b7a" text-anchor="middle">upper body</text>
+<polyline points="266,109.0 296,109.0" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="426" y="70" width="140" height="78" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="496.0" y="97.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">3 M2 models</text>
+<text x="496.0" y="113.5" font-size="12" fill="#5f6b7a" text-anchor="middle">averaged</text>
+<text x="496.0" y="129.5" font-size="12" fill="#5f6b7a" text-anchor="middle">34 ms</text>
+<polyline points="396,109.0 426,109.0" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="596" y="70" width="110" height="78" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="651.0" y="97.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Smoother</text>
+<text x="651.0" y="113.5" font-size="12" fill="#5f6b7a" text-anchor="middle">0.7 for</text>
+<text x="651.0" y="129.5" font-size="12" fill="#5f6b7a" text-anchor="middle">14 frames</text>
+<polyline points="566,109.0 596,109.0" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+<rect x="736" y="70" width="108" height="78" rx="6" fill="#f5f6f8" stroke="#8a95a3" stroke-width="1.3" />
+<text x="790.0" y="105.5" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="600">Meme image</text>
+<text x="790.0" y="121.5" font-size="12" fill="#5f6b7a" text-anchor="middle">shown</text>
+<polyline points="706,109.0 736,109.0" fill="none" stroke="#8a95a3" stroke-width="1.6" marker-end="url(#g)"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Mirror flip"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="600" height="300" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Training with mirrored copies is essential</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Clip F1 on test clips flipped left to right (3 people)</text>
+<line x1="60" y1="255.0" x2="430" y2="255.0" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="52" y="259.0" font-size="12" fill="#5f6b7a" text-anchor="end">0</text>
+<line x1="60" y1="199.44444444444446" x2="430" y2="199.44444444444446" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="52" y="203.44444444444446" font-size="12" fill="#5f6b7a" text-anchor="end">0.25</text>
+<line x1="60" y1="143.88888888888889" x2="430" y2="143.88888888888889" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="52" y="147.88888888888889" font-size="12" fill="#5f6b7a" text-anchor="end">0.5</text>
+<line x1="60" y1="88.33333333333334" x2="430" y2="88.33333333333334" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="52" y="92.33333333333334" font-size="12" fill="#5f6b7a" text-anchor="end">0.75</text>
+<path d="M125 255V138.3q0-4 4-4h16q4 0 4 4V255z" fill="#8a95a3"/>
+<text x="137" y="128.33333333333331" font-size="12" fill="#1f2933" text-anchor="middle">0.54</text>
+<path d="M151 255V85.4q0-4 4-4h16q4 0 4 4V255z" fill="#2563a8"/>
+<text x="163" y="75.44444444444443" font-size="12" fill="#1f2933" text-anchor="middle">0.78</text>
+<text x="150" y="275" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">M1 GRU</text>
+<path d="M305 255V151.0q0-4 4-4h16q4 0 4 4V255z" fill="#8a95a3"/>
+<text x="317" y="141.0" font-size="12" fill="#1f2933" text-anchor="middle">0.49</text>
+<path d="M331 255V100.8q0-4 4-4h16q4 0 4 4V255z" fill="#2563a8"/>
+<text x="343" y="90.77777777777777" font-size="12" fill="#1f2933" text-anchor="middle">0.71</text>
+<text x="330" y="275" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">M2 ViT</text>
+<circle cx="460.0" cy="126.0" r="5.5" fill="#8a95a3" stroke="#fff" stroke-width="2"/>
+<text x="471" y="130" font-size="12" fill="#1f2933" text-anchor="start">no flip</text>
+<circle cx="460.0" cy="150.0" r="5.5" fill="#2563a8" stroke="#fff" stroke-width="2"/>
+<text x="471" y="154" font-size="12" fill="#1f2933" text-anchor="start">with flip</text>
+</svg>

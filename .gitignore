@@ -30,3 +30,6 @@ meme-recorder/exports/
 
 # Claude Code: personal permissions stay local
 .claude/settings.local.json
+
+# browser demo build output (model weights, MediaPipe models): host it, never commit it
+web/model/

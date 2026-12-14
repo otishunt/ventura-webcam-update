@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme pose recognition: live demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Meme pose recognition</h1>
+  <p class="lede">Strike one of the meme poses below and the model recognizes it live from your webcam.
+    It runs entirely in your browser: no video or image leaves your device.</p>
+</header>
+
+<main>
+  <section id="stage">
+    <div id="cam-wrap">
+      <canvas id="cam" width="1280" height="720"></canvas>
+      <div id="start-overlay">
+        <button id="start">Start camera</button>
+        <p id="status">The models are about 100 MB and download once.</p>
+        <div id="load-bar"><div id="load-fill"></div></div>
+      </div>
+    </div>
+    <aside id="panel">
+      <div id="panel-idle">
+        <p class="hint">strike a meme pose</p>
+        <p id="cand-name"></p>
+        <div id="cand-bar"><div id="cand-fill"></div></div>
+      </div>
+      <div id="panel-hit" hidden>
+        <p class="hit-label">recognized</p>
+        <p id="hit-name"></p>
+        <p id="hit-how"></p>
+      </div>
+    </aside>
+  </section>
+
+  <p class="keys">Keys: <kbd>d</kbd> debug overlay (fps, top classes, crop box) · <kbd>m</kbd> mirror the preview
+    · works best seated, about an arm's length from the camera, upper body in view.</p>
+
+  <section>
+    <h2>The poses</h2>
+    <p class="sub">Every pose also counts mirrored: tilt, point or side-eye to either side.</p>
+    <ol id="memes"></ol>
+  </section>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <p>Each camera frame goes through MediaPipe (face, pose and hand landmarks), which places a square
+      crop over the face, shoulders, arms and hands. A DINOv2 ViT-S/14, fine-tuned on that crop, scores
+      the 11 memes plus “no meme”. A hysteresis smoother shows a meme only after it has been the
+      confident top class for about half a second, which keeps false triggers rare.</p>
+    <p>It was trained on webcam recordings of the four team members, plus synthetic image edits of
+      those recordings and background swaps, and was evaluated person by person: every score comes
+      from a person the model had not seen. In the browser it is one model (seed 0) of the
+      3-model ensemble used in the Python demo, running the same crop and smoother code (checked
+      against the Python pipeline by tests).</p>
+    <p class="sub">DATA 4620 team project. Expect it to be less reliable for faces, rooms and lighting
+      very different from four students at laptops.</p>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

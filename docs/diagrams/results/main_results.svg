@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 366" width="822" height="366" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Main results"><defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a95a3"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2563a8"/></marker><marker id="o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2570c"/></marker></defs><rect width="822" height="366" fill="#fff"/>
+<text x="16" y="26" font-size="16" fill="#1f2933" text-anchor="start" font-weight="600">Main results</text>
+<text x="16" y="45" font-size="12" fill="#5f6b7a" text-anchor="start">Tested on people the model never saw, 4 people, mean ± sd of 3 seeds</text>
+<rect x="16" y="60" width="790" height="30" rx="4" fill="#e9edf2" stroke="none" stroke-width="1.3" />
+<text x="26" y="80" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">Model</text>
+<text x="328.5" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Clip F1</text>
+<text x="453.5" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Clips detected</text>
+<text x="591.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">False triggers/min</text>
+<text x="736.0" y="80" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Mirrored clip F1</text>
+<text x="26" y="109" font-size="13" fill="#1f2933" text-anchor="start">M0 rules*</text>
+<text x="328.5" y="109" font-size="13" fill="#1f2933" text-anchor="middle">0.356</text>
+<text x="453.5" y="109" font-size="13" fill="#1f2933" text-anchor="middle">0.323</text>
+<text x="591.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">10.5</text>
+<text x="736.0" y="109" font-size="13" fill="#1f2933" text-anchor="middle">0.356</text>
+<line x1="16" y1="118" x2="806" y2="118" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="137" font-size="13" fill="#1f2933" text-anchor="start">M1 GRU</text>
+<text x="328.5" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.804 ± 0.003</text>
+<text x="453.5" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.801</text>
+<text x="591.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">3.03 ± 0.75</text>
+<text x="736.0" y="137" font-size="13" fill="#1f2933" text-anchor="middle">0.802</text>
+<line x1="16" y1="146" x2="806" y2="146" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="165" font-size="13" fill="#1f2933" text-anchor="start">M1 + near-miss negatives</text>
+<text x="328.5" y="165" font-size="13" fill="#1f2933" text-anchor="middle">0.770 ± 0.009</text>
+<text x="453.5" y="165" font-size="13" fill="#1f2933" text-anchor="middle">0.758</text>
+<text x="591.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">1.92 ± 0.63</text>
+<text x="736.0" y="165" font-size="13" fill="#1f2933" text-anchor="middle">0.783</text>
+<line x1="16" y1="174" x2="806" y2="174" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="193" font-size="13" fill="#1f2933" text-anchor="start">M2 real data only</text>
+<text x="328.5" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.723 ± 0.020</text>
+<text x="453.5" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.671</text>
+<text x="591.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.91 ± 0.26</text>
+<text x="736.0" y="193" font-size="13" fill="#1f2933" text-anchor="middle">0.747</text>
+<line x1="16" y1="202" x2="806" y2="202" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="221" font-size="13" fill="#1f2933" text-anchor="start">M2 + unedited copies (control)</text>
+<text x="328.5" y="221" font-size="13" fill="#1f2933" text-anchor="middle">0.716 ± 0.038</text>
+<text x="453.5" y="221" font-size="13" fill="#1f2933" text-anchor="middle">0.660</text>
+<text x="591.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">1.10 ± 0.53</text>
+<text x="736.0" y="221" font-size="13" fill="#1f2933" text-anchor="middle">0.725</text>
+<line x1="16" y1="230" x2="806" y2="230" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="249" font-size="13" fill="#1f2933" text-anchor="start">M2 + synthetic edits</text>
+<text x="328.5" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.754 ± 0.032</text>
+<text x="453.5" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.700</text>
+<text x="591.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.97 ± 0.07</text>
+<text x="736.0" y="249" font-size="13" fill="#1f2933" text-anchor="middle">0.774</text>
+<line x1="16" y1="258" x2="806" y2="258" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="26" y="277" font-size="13" fill="#1f2933" text-anchor="start">M2 + background swap</text>
+<text x="328.5" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.724 ± 0.008</text>
+<text x="453.5" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.669</text>
+<text x="591.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.69 ± 0.15</text>
+<text x="736.0" y="277" font-size="13" fill="#1f2933" text-anchor="middle">0.723</text>
+<line x1="16" y1="286" x2="806" y2="286" stroke="#e4e8ed" stroke-width="1.2"/>
+<rect x="16" y="286" width="790" height="28" rx="0" fill="#e6f0fa" stroke="none" stroke-width="1.3" />
+<text x="26" y="305" font-size="13" fill="#1f2933" text-anchor="start" font-weight="600">M2 + edits + swap (demo)</text>
+<text x="328.5" y="305" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">0.739 ± 0.004</text>
+<text x="453.5" y="305" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">0.685</text>
+<text x="591.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">0.48 ± 0.16</text>
+<text x="736.0" y="305" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">0.726</text>
+<line x1="16" y1="314" x2="806" y2="314" stroke="#e4e8ed" stroke-width="1.2"/>
+<text x="16" y="336" font-size="12" fill="#5f6b7a" text-anchor="start">All rows: meme shown after 14 frames at 0.8 confidence. The demo uses 0.7.</text>
+<text x="16" y="353" font-size="12" fill="#5f6b7a" text-anchor="start">* M0 has no seeds: mean of the 4 test people.</text>
+</svg>

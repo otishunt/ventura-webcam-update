@@ -33,12 +33,17 @@ from pathlib import Path
 
 import numpy as np
 
+from . import constants as C
 from .config import REPO_ROOT, load_config, parse_overrides
 from .generate.frames import crop_box, cut
 from .landmarks_io import ClipLandmarks
 from .smoothing import Smoother
 
 REF_FPS = 30.0  # frame rate of the recordings the smoother was tuned on
+# Every recording was made sitting at a laptop: the camera frame ends just below the shoulders
+# (median 0.24 shoulder-widths, 90% within 0.67, over 11,786 training frames), so the models never
+# saw a torso or hanging arms. A standing person shows both, and their crop grows to the hips.
+SEATED_CUT = 0.67  # default --seated-cut: shoulder-widths below the shoulder line
 MAX_GAP = 5     # compute_features' default gap interpolation, kept as slack in the M1 buffer
 
 
@@ -80,10 +85,12 @@ class LivePipeline:
     with stub landmarkers and a stub model."""
 
     def __init__(self, extractor, models: list, smoother: Smoother, n_classes: int, no_meme: int,
-                 crop_size: int, tta_flip: bool = False, ref_fps: float = REF_FPS):
+                 crop_size: int, tta_flip: bool = False, ref_fps: float = REF_FPS,
+                 seated_cut: float | None = None):
         self.ex, self.models, self.smoother = extractor, models, smoother
         self.n_classes, self.no_meme, self.crop_size = n_classes, no_meme, crop_size
         self.tta_flip, self.ref_fps = tta_flip, ref_fps
+        self.seated_cut = seated_cut
         self.last_t: float | None = None
         self.last_ts_ms = -1
         self.frame_models = [m for m in models if hasattr(m, "predict_image")]
@@ -120,6 +127,34 @@ class LivePipeline:
                     ps.append(m.predict_window(flip_features(w)))
         return np.mean(ps, 0)
 
+    def seated_view(self, bgr: np.ndarray, lm: ClipLandmarks) -> tuple[np.ndarray, float | None]:
+        """Show the models a standing person the way a seated laptop recording would: everything
+        more than seated_cut shoulder-widths below the shoulders is out of frame (black), and pose
+        joints and hands there count as not visible. A no-op when the frame already ends above
+        that line, as it did in 90% of training frames."""
+        if not self.seated_cut:
+            return bgr, None
+        p = lm.pose[0]
+        if np.isnan(p[0, 0]) or p[C.L_SHOULDER, 3] < .3 or p[C.R_SHOULDER, 3] < .3:
+            return bgr, None
+        H, W = bgr.shape[:2]
+        sh_y = (p[C.L_SHOULDER, 1] + p[C.R_SHOULDER, 1]) / 2 * H
+        sw = float(np.linalg.norm((p[C.L_SHOULDER, :2] - p[C.R_SHOULDER, :2]) * [W, H]))
+        y_cut = sh_y + self.seated_cut * sw
+        if y_cut >= H:
+            return bgr, None
+        low = p[:, 1] * H > y_cut
+        low[[C.L_SHOULDER, C.R_SHOULDER]] = False
+        p[low, 3] = 0.0  # crop_box and M1's visibility features then treat them as out of frame
+        for s in (0, 1):
+            h = lm.hands[0, s]
+            if not np.isnan(h[0, 0]) and np.median(h[:, 1]) * H > y_cut:
+                lm.hands[0, s] = np.nan
+                lm.hand_score[0, s] = np.nan
+        out = bgr.copy()
+        out[int(round(y_cut)):] = 0
+        return out, float(y_cut)
+
     def smoother_steps(self, t_ms: float) -> int:
         """How many 1/ref_fps ticks have passed since the previous frame (at least 1)."""
         if self.last_t is None:
@@ -137,6 +172,7 @@ class LivePipeline:
         ts = max(int(t_ms), self.last_ts_ms + 1)  # MediaPipe VIDEO mode needs increasing stamps
         self.last_ts_ms = ts
         self.ex.process(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), ts, lm, 0)
+        bgr, y_cut = self.seated_view(bgr, lm)
         n_ticks = self.smoother_steps(t_ms)
         if self.window_models:
             self.push_landmarks(lm, n_ticks)
@@ -152,7 +188,7 @@ class LivePipeline:
         for _ in range(n_ticks):
             shown = self.smoother.step(p)
         cand, frac = self.smoother.progress()
-        return {"probs": p, "shown": shown, "box": box, "cand": cand, "frac": frac}
+        return {"probs": p, "shown": shown, "box": box, "cand": cand, "frac": frac, "y_cut": y_cut}
 
 
 # ---------------------------------------------------------------------- display
@@ -194,6 +230,10 @@ def compose(frame: np.ndarray, out: dict, classes: list[str], memes: dict, no_me
     import cv2
     H, W = frame.shape[:2]
     view = frame[:, ::-1].copy() if mirror else frame.copy()
+    if debug and out.get("y_cut") is not None:
+        yc = int(out["y_cut"])
+        cv2.line(view, (0, yc), (W, yc), (255, 0, 255), 2)
+        cv2.putText(view, "seated cut", (8, yc - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 255), 2)
     if debug and out["box"] is not None:
         cx, cy, side = out["box"]
         if mirror:
@@ -288,6 +328,9 @@ def main(argv=None):
     ap.add_argument("--log", help="CSV of per-frame probabilities and the shown class")
     ap.add_argument("--no-window", action="store_true", help="no display (with --video and --log)")
     ap.add_argument("--present", action="store_true", help="start fullscreen with the debug overlay off")
+    ap.add_argument("--seated-cut", type=float, default=SEATED_CUT,
+                    help="for standing people: hide everything this many shoulder-widths below the "
+                         "shoulders, as a seated laptop recording would (0 = off)")
     ap.add_argument("--layout", choices=["side", "replace"], default="side",
                     help="side: meme panel next to the camera (default); replace: meme fills the "
                          "screen with the camera in a corner")
@@ -313,7 +356,7 @@ def main(argv=None):
                           num_hands=ex_cfg["num_hands"], min_det=ex_cfg["min_detection_confidence"],
                           min_track=ex_cfg["min_tracking_confidence"], mode="video")
     pipe = LivePipeline(extractor, models, Smoother.from_config(cfg), len(classes), nm, crop_size,
-                        tta_flip=a.tta_flip)
+                        tta_flip=a.tta_flip, seated_cut=a.seated_cut or None)
     memes = load_meme_images(cfg.path("recorder_root"), classes)
 
     if a.video:
@@ -334,7 +377,7 @@ def main(argv=None):
         print(f"{lp} exists, logging to {a.log}", flush=True)
     log_f = open(a.log, "w") if a.log else None
     if log_f:
-        log_f.write("frame,t_ms," + ",".join(classes) + ",shown\n")
+        log_f.write("frame,t_ms," + ",".join(classes) + ",shown,box_cx,box_cy,box_side,y_cut\n")
     win = "memepose demo"
     mirror, debug, full = True, not a.present, a.present
     if not a.no_window:
@@ -361,7 +404,9 @@ def main(argv=None):
             t_prev = now
             if log_f:
                 log_f.write(f"{i},{t_ms:.1f}," + ",".join(f"{v:.4f}" for v in out["probs"])
-                            + f",{classes[out['shown']]}\n")
+                            + f",{classes[out['shown']]},"
+                            + (",".join(f"{v:.0f}" for v in out["box"]) if out["box"] else ",,")
+                            + f",{'' if out['y_cut'] is None else round(out['y_cut'])}\n")
             if not a.no_window:
                 draw = compose_side if a.layout == "side" else compose
                 cv2.imshow(win, draw(frame, out, classes, memes, nm, mirror, debug, fps))
